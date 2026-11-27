@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Where’s your energy going?">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00226d"/>
+      <stop offset="1" stop-color="#26319c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff6c00" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ff6c00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1160" cy="450" r="380" fill="url(#glow)"/>
+
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#ffffff">
+    <text x="110" y="300" font-size="96">Where’s your</text>
+    <text x="110" y="410" font-size="96">energy going?</text>
+  </g>
+  <rect x="112" y="460" width="120" height="8" rx="4" fill="#ff6c00"/>
+
+  <!-- fuels / drains tags -->
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="34" letter-spacing="2">
+    <rect x="110" y="540" width="290" height="76" rx="38" fill="#ff6c00"/>
+    <path d="M152 594 l18 -30 l18 30 z" fill="#ffffff"/>
+    <text x="205" y="590" fill="#ffffff">FUELS ME</text>
+    <rect x="110" y="640" width="320" height="76" rx="38" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="4"/>
+    <path d="M152 664 l18 30 l18 -30 z" fill="#ffffff" fill-opacity=".75"/>
+    <text x="205" y="690" fill="#ffffff" fill-opacity=".85">DRAINS ME</text>
+  </g>
+
+  <!-- battery -->
+  <g transform="translate(900 250)">
+    <rect x="0" y="0" width="480" height="300" rx="44" fill="none" stroke="#ffffff" stroke-width="18"/>
+    <rect x="490" y="105" width="44" height="90" rx="14" fill="#ffffff"/>
+    <rect x="34" y="34" width="122" height="232" rx="18" fill="#ff6c00"/>
+    <rect x="179" y="34" width="122" height="232" rx="18" fill="#ff6c00"/>
+    <rect x="324" y="34" width="122" height="232" rx="18" fill="#ffffff" fill-opacity=".14"/>
+    <path d="M262 -40 L170 168 H246 L214 340 L330 118 H250 L290 -40 Z" fill="#ffffff" stroke="#00226d" stroke-width="12" stroke-linejoin="round"/>
+  </g>
+
+  <rect y="882" width="1600" height="18" fill="#ff6c00"/>
+</svg>

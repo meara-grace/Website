@@ -193,6 +193,24 @@ blockquote footer span, .quote footer span { font-weight: 400; color: var(--mute
 .footer a { color: var(--brand); font-weight: 700; text-decoration: none; }
 .footer a:hover { text-decoration: underline; }
 
+/* ---------- Floating Candor Toolkit button ---------- */
+.toolkit-fab {
+  position: fixed; right: 20px; bottom: 20px; z-index: 50;
+  display: flex; align-items: center; gap: 12px;
+  background: var(--white); color: var(--navy); text-decoration: none;
+  border-radius: 999px; padding: 7px 20px 7px 7px;
+  box-shadow: 0 8px 28px rgba(0, 34, 109, .22), 0 0 0 1px var(--line);
+  transition: transform .15s, box-shadow .15s;
+}
+.toolkit-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0, 34, 109, .28), 0 0 0 1px var(--line); }
+.toolkit-fab img { border-radius: 12px; display: block; }
+.toolkit-fab span { font-family: "Lora", Georgia, serif; font-size: 17px; line-height: 1.15; }
+.toolkit-fab b { font-weight: inherit; }
+.toolkit-fab small {
+  display: block; font: 700 11px/1.2 "Lato", sans-serif; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--cta);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .cards { grid-template-columns: 1fr; }
@@ -223,4 +241,10 @@ blockquote footer span, .quote footer span { font-weight: 400; color: var(--mute
   .logos { gap: 24px 36px; }
   .logos img { height: 40px; }
   .logos img.tall { height: 56px; }
+
+  .toolkit-fab { right: 14px; bottom: 14px; padding: 5px 16px 5px 5px; gap: 9px; }
+  .toolkit-fab img { width: 38px; height: 38px; border-radius: 10px; }
+  .toolkit-fab span { font-size: 15px; }
+  .toolkit-fab small, .toolkit-fab .fab-long { display: none; }
+  .footer { padding-bottom: 88px; }
 }

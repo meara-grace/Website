@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Who will do what by when? Authority, responsibility, accountability.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00226d"/>
+      <stop offset="1" stop-color="#26319c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#ffffff" text-anchor="middle">
+    <text x="800" y="200" font-size="92">Who will do what by when?</text>
+  </g>
+  <rect x="740" y="245" width="120" height="8" rx="4" fill="#ff6c00"/>
+
+  <!-- connecting path -->
+  <path d="M330 540 H1270" stroke="#ffffff" stroke-opacity=".35" stroke-width="10" stroke-dasharray="4 26" stroke-linecap="round"/>
+
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <!-- 1 Imbue authority (manager) -->
+    <g transform="translate(330 540)">
+      <circle r="128" fill="#ffffff"/>
+      <!-- key -->
+      <g fill="none" stroke="#00226d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="-28" cy="-6" r="34"/><path d="M6 -6 H66 M46 -6 V22 M66 -6 V16"/>
+      </g>
+      <text y="200" font-size="34" font-weight="700" letter-spacing="2" fill="#ffffff">AUTHORITY</text>
+      <text y="248" font-size="28" fill="#ffffff" fill-opacity=".75">Manager imbues</text>
+    </g>
+    <!-- 2 Accept responsibility (direct report) -->
+    <g transform="translate(800 540)">
+      <circle r="128" fill="#ffffff"/>
+      <!-- hand / check -->
+      <path d="M-46 0 L-12 34 L52 -34" fill="none" stroke="#00226d" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+      <text y="200" font-size="34" font-weight="700" letter-spacing="2" fill="#ffffff">RESPONSIBILITY</text>
+      <text y="248" font-size="28" fill="#ffffff" fill-opacity=".75">Direct report accepts</text>
+    </g>
+    <!-- 3 Co-create accountability (together) -->
+    <g transform="translate(1270 540)">
+      <circle r="128" fill="#ff6c00"/>
+      <!-- two linked rings -->
+      <g fill="none" stroke="#ffffff" stroke-width="14">
+        <circle cx="-24" cy="0" r="40"/><circle cx="24" cy="0" r="40"/>
+      </g>
+      <text y="200" font-size="34" font-weight="700" letter-spacing="2" fill="#ffffff">ACCOUNTABILITY</text>
+      <text y="248" font-size="28" fill="#ffffff" fill-opacity=".75">Co-created together</text>
+    </g>
+  </g>
+
+  <rect y="882" width="1600" height="18" fill="#ff6c00"/>
+</svg>

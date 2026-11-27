@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="How’s your team really doing? Performance and well-being.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00226d"/>
+      <stop offset="1" stop-color="#26319c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#ffffff">
+    <text x="110" y="300" font-size="92">How’s your team</text>
+    <text x="110" y="408" font-size="92">really doing?</text>
+  </g>
+  <rect x="112" y="458" width="120" height="8" rx="4" fill="#ff6c00"/>
+  <text x="110" y="560" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#ffffff" fill-opacity=".8">A 3-minute pulse check on</text>
+  <text x="110" y="612" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#ffffff" fill-opacity=".8">performance and well-being.</text>
+
+  <!-- quadrant chart -->
+  <g transform="translate(980 150)">
+    <rect x="0" y="0" width="250" height="250" rx="28" fill="#ff6c00"/>
+    <rect x="270" y="0" width="250" height="250" rx="28" fill="#ffffff" fill-opacity=".16"/>
+    <rect x="0" y="270" width="250" height="250" rx="28" fill="#ffffff" fill-opacity=".1"/>
+    <rect x="270" y="270" width="250" height="250" rx="28" fill="#ffffff" fill-opacity=".16"/>
+    <!-- team of three in the highlighted zone -->
+    <g fill="#ffffff">
+      <circle cx="80" cy="105" r="26"/><path d="M38 190 a42 42 0 0 1 84 0 z"/>
+      <circle cx="170" cy="105" r="26"/><path d="M128 190 a42 42 0 0 1 84 0 z"/>
+      <circle cx="125" cy="80" r="30"/><path d="M76 180 a49 49 0 0 1 98 0 z" stroke="#ff6c00" stroke-width="8"/>
+    </g>
+    <!-- axes -->
+    <g stroke="#ffffff" stroke-width="8" stroke-linecap="round" fill="none">
+      <path d="M-40 560 V-20"/><path d="M-58 2 L-40 -24 L-22 2"/>
+      <path d="M-40 560 H560"/><path d="M538 542 L564 560 L538 578"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="28" letter-spacing="3" fill="#ffffff">
+      <text x="260" y="620" text-anchor="middle">WELL-BEING</text>
+      <text transform="translate(-74 270) rotate(-90)" text-anchor="middle">PERFORMANCE</text>
+    </g>
+  </g>
+
+  <rect y="882" width="1600" height="18" fill="#ff6c00"/>
+</svg>
