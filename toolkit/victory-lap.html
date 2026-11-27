@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PREVIEW: remove this robots line at launch -->
+<meta name="robots" content="noindex, nofollow">
+<title>Victory Lap | The Candor Toolkit</title>
+<meta name="description" content="Celebrate progress and reinforce the behaviors that create success. A free exercise from the Candor Toolkit.">
+<link rel="icon" href="icons/favicon-64.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#00226d">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Candor Toolkit">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="toolkit.css">
+</head>
+<body data-tool="victory-lap">
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <a class="appbar-brand" href="index.html"><img src="icons/icon-192.png" alt="" width="36" height="36"><span>The Candor Toolkit</span></a>
+    <div class="appbar-actions">
+      <button class="appbar-install" type="button" data-install hidden>Get the app</button>
+      <a class="appbar-site" href="../index.html">Candor website</a>
+    </div>
+  </div>
+</header>
+
+<header class="ex-head">
+  <div class="narrow">
+    <a class="back" href="index.html">← The Candor Toolkit</a>
+    <h1>Victory Lap</h1>
+    <p>Celebrate progress and reinforce the behaviors that create success.</p>
+  </div>
+</header>
+
+<main class="section">
+  <div class="narrow">
+    <div class="progress" aria-hidden="true"></div>
+    <p class="step-count"></p>
+
+    <section class="step" data-title="Introduction">
+      <h2>It’s time to take your Victory Lap!</h2>
+      <figure class="ex-figure"><img src="../images/toolkit/victory-lap.jpg" alt="A racetrack with Shared Victories and a podium in the center, surrounded by a crowd labeled Yourself, Your Team, Your Manager, Internal Stakeholders and External Stakeholders" width="1400" height="1082"></figure>
+      <p>The Victory Lap is one way to put strengths-based leadership into practice. Use it to call out high-impact achievements, both large and small. It’s a quick way to promote the growth you want in your team.</p>
+      <p class="lede">You’ll go around the track, naming the people in each section of the crowd and what you appreciate about them, then put your shared victories at the center.</p>
+    </section>
+
+    <section class="step" data-title="Yourself">
+      <p class="stage-tag">Around the track · 1 of 4</p>
+      <h2>Start with yourself</h2>
+      <p class="lede">Focus on the attributes or behaviors that contribute to your <strong>shared victories</strong>.</p>
+      <div class="prompt">
+        <label for="self-why">What do you appreciate about your own contribution?</label>
+        <textarea id="self-why" data-field="self-why" data-label="Yourself: what I appreciate"></textarea>
+      </div>
+    </section>
+
+    <section class="step" data-title="Your Team">
+      <p class="stage-tag">Around the track · 2 of 4</p>
+      <h2>Your team</h2>
+      <p class="lede">Who on your team fits here, and what do you appreciate about them?</p>
+      <div class="prompt aud">
+        <label for="team-name">Your Team</label>
+        <input type="text" id="team-name" data-field="team-name" data-label="Your Team: who" placeholder="Name(s)">
+        <textarea id="team-why" data-field="team-why" data-label="Your Team: what I appreciate" placeholder="What do you appreciate about them?"></textarea>
+      </div>
+    </section>
+
+    <section class="step" data-title="Your Manager">
+      <p class="stage-tag">Around the track · 3 of 4</p>
+      <h2>Your manager</h2>
+      <div class="prompt aud">
+        <label for="manager-name">Your Manager</label>
+        <input type="text" id="manager-name" data-field="manager-name" data-label="Your Manager: who" placeholder="Name(s)">
+        <textarea id="manager-why" data-field="manager-why" data-label="Your Manager: what I appreciate" placeholder="What do you appreciate about them?"></textarea>
+      </div>
+    </section>
+
+    <section class="step" data-title="Stakeholders">
+      <p class="stage-tag">Around the track · 4 of 4</p>
+      <h2>Your stakeholders</h2>
+      <div class="prompt aud">
+        <label for="internal-name">Internal Stakeholders</label>
+        <input type="text" id="internal-name" data-field="internal-name" data-label="Internal Stakeholders: who" placeholder="Name(s)">
+        <textarea id="internal-why" data-field="internal-why" data-label="Internal Stakeholders: what I appreciate" placeholder="What do you appreciate about them?"></textarea>
+      </div>
+      <div class="prompt aud">
+        <label for="external-name">External Stakeholders</label>
+        <input type="text" id="external-name" data-field="external-name" data-label="External Stakeholders: who" placeholder="Name(s)">
+        <textarea id="external-why" data-field="external-why" data-label="External Stakeholders: what I appreciate" placeholder="What do you appreciate about them?"></textarea>
+      </div>
+    </section>
+
+    <section class="step" data-title="Shared Victories">
+      <h2>In the center: your shared victories</h2>
+      <div class="prompt">
+        <label for="victories">What are your shared victories?</label>
+        <span class="hint">One per line. Bonus points for quantifying impact!</span>
+        <textarea id="victories" data-field="victories" data-label="Our shared victories"></textarea>
+      </div>
+    </section>
+
+    <section class="step" data-title="Celebrate Wins">
+      <h2>Celebrate wins</h2>
+      <div class="prompt">
+        <label for="appreciate-now">What is important to appreciate now with your team, manager, and stakeholders?</label>
+        <textarea id="appreciate-now" data-field="appreciate-now" data-label="What is important to appreciate now"></textarea>
+      </div>
+      <div class="prompt">
+        <label for="celebrating">Which victory are you celebrating today?</label>
+        <textarea id="celebrating" data-field="celebrating" data-label="The victory I’m celebrating today"></textarea>
+      </div>
+      <div class="prompt">
+        <label for="continue">What’s an easy way to continue victory laps with your team?</label>
+        <textarea id="continue" data-field="continue" data-label="An easy way to continue victory laps with my team"></textarea>
+      </div>
+    </section>
+
+    <section class="step" data-summary>
+      <div class="track" id="track">
+        <img src="../images/toolkit/victory-lap.jpg" alt="Your Victory Lap racetrack" width="1400" height="1082">
+        <span class="chip" data-spot="self" style="left:50%;top:10%"></span>
+        <span class="chip" data-spot="team" style="left:13%;top:31%"></span>
+        <span class="chip" data-spot="manager" style="left:87%;top:34%"></span>
+        <span class="chip center" data-spot="victories" style="left:50%;top:49%"></span>
+        <span class="chip" data-spot="internal" style="left:22%;top:88%"></span>
+        <span class="chip" data-spot="external" style="left:76%;top:88%"></span>
+      </div>
+      <div class="done-actions">
+        <button class="btn" type="button" data-action="print">Print or save as PDF</button>
+        <button class="btn ghost" type="button" data-action="restart">Start over</button>
+      </div>
+      <div class="summary" id="summary"></div>
+      <div class="tk-cta">
+        <p>Want to keep going? <a class="text-link" href="index.html">Explore the rest of the Candor Toolkit →</a></p>
+      </div>
+    </section>
+
+    <div class="nav-btns">
+      <button class="btn ghost" type="button" id="back">Back</button>
+      <button class="btn" type="button" id="next">Next</button>
+    </div>
+    <p class="saved-note">Your answers are saved on this device only.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© 2026 Work with Candor, LLC</p>
+</footer>
+
+<dialog id="install-help" class="install-help" aria-labelledby="ih-title">
+  <div class="ih-card">
+    <img src="icons/icon-192.png" alt="" width="64" height="64">
+    <h2 id="ih-title">Add the Candor Toolkit</h2>
+    <p>Keep the toolkit on your phone or computer, one tap away, even offline.</p>
+    <ol></ol>
+    <button class="btn" type="button" data-close>Got it</button>
+  </div>
+</dialog>
+
+<script src="toolkit.js"></script>
+<script src="app.js"></script>
+<script>
+document.addEventListener('toolkit:results', function (e) {
+  var a = e.detail;
+  var vals = {
+    self: a['self-why'] ? 'You ✓' : '',
+    team: a['team-name'], manager: a['manager-name'], internal: a['internal-name'], external: a['external-name'],
+    victories: (function () {
+      var n = (a.victories || '').split('\n').filter(function (l) { return l.trim(); }).length;
+      return n ? '🏆 ' + n + ' shared ' + (n === 1 ? 'victory' : 'victories') : '';
+    })()
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('#track .chip'), function (c) {
+    var v = vals[c.getAttribute('data-spot')] || '';
+    c.textContent = v; c.hidden = !v;
+  });
+});
+</script>
+</body>
+</html>
