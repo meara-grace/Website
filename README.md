@@ -12,7 +12,7 @@ Free exercises, one page each, linked from `toolkit/index.html`. Shared styles i
 
 To add an exercise, copy `toolkit/one-word.html`, change `data-tool` and the steps, then turn its card on the hub from "Coming soon" into a link.
 
-The toolkit is installable as an app (phone home screen / desktop): `toolkit/manifest.webmanifest`, icons in `toolkit/icons/`, offline caching in `toolkit/sw.js`, and the "Get the app" button logic in `toolkit/app.js`. When you add a page, add it to `PRECACHE` in `sw.js` and bump `VERSION`. Installing needs HTTPS (keep "Enforce HTTPS" on in GitHub Pages). The main site links to the toolkit with a floating button at the bottom of each page (`.toolkit-fab`, styles in `style.css`).
+The toolkit is installable as an app (phone home screen / desktop): `toolkit/app.webmanifest`, icons in `toolkit/icons/`, offline caching in `toolkit/sw.js`, and the "Get the app" button logic in `toolkit/app.js`. When you add a page, add it to `PRECACHE` in `sw.js` and bump `VERSION`. Installing needs HTTPS (keep "Enforce HTTPS" on in GitHub Pages). The main site links to the toolkit with a floating button at the bottom of each page (`.toolkit-fab`, styles in `style.css`).
 
 **Preview status:** the toolkit is published but unlinked, and its pages carry a `noindex` robots tag so search engines skip it. To launch: add the `.toolkit-fab` link to the five main pages and remove the `<!-- PREVIEW -->` robots lines from the toolkit pages.
 
