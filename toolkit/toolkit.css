@@ -341,6 +341,35 @@ a.tool:hover { border-color: var(--brand); box-shadow: 0 8px 24px rgba(0, 34, 10
 .vl-head .vl-counts b { color: var(--orange); font-size: 26px; font-family: "Lora", Georgia, serif; font-weight: 500; }
 .vl-head .vl-today { font-family: "Lora", Georgia, serif; font-size: 20px; color: var(--navy); }
 
+/* ---------- My results ---------- */
+.appbar-results { font-size: 14px; font-weight: 700; text-decoration: none; color: var(--brand); white-space: nowrap; }
+.appbar-results:hover { color: var(--cta-hover); }
+.saved-to { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+.saved-to[hidden] { display: none; }
+.view-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 0 0 24px; }
+.view-banner p { margin: 0; }
+.view-banner .text-link + .text-link { margin-left: 18px; }
+.viewing .progress, .viewing .step-count, .viewing .nav-btns, .viewing .saved-note, .viewing [data-action="restart"] { display: none !important; }
+.res-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.res-filters[hidden] { display: none; }
+.res-filters button { font: inherit; font-size: 15px; border: 1px solid #c9ccd8; background: var(--white); color: var(--ink); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.res-filters button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.res-list { display: grid; gap: 14px; margin: 0 0 32px; }
+.res-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; border: 1px solid var(--line); border-left: 6px solid var(--orange); border-radius: 0 14px 14px 0; background: var(--white); padding: 18px 22px; }
+.res-main { min-width: 0; }
+.res-tool { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--cta); }
+.res-card h2 { font-size: 22px; color: var(--navy); margin: 4px 0; overflow-wrap: anywhere; }
+.res-date { margin: 0; color: var(--muted); font-size: 15px; }
+.res-actions { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.res-actions .btn { padding: 10px 22px; }
+.res-delete { font: inherit; font-size: 14px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 4px; }
+.res-delete:hover { color: #b3261e; }
+.res-empty { text-align: center; background: var(--soft); border: 1px solid var(--line); border-radius: 16px; padding: 40px 24px; }
+.res-empty h2 { font-size: 26px; color: var(--navy); margin: 0 0 8px; }
+.res-empty p { color: var(--muted); margin: 0 0 20px; }
+.res-note { border-top: 1px solid var(--line); padding-top: 22px; color: var(--muted); font-size: 15px; }
+.res-note p { margin: 0 0 16px; }
+
 @media (max-width: 900px) { .tools { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) {
   .appbar-inner { padding: 10px 16px; }
@@ -361,6 +390,8 @@ a.tool:hover { border-color: var(--brand); box-shadow: 0 8px 24px rgba(0, 34, 10
   .agreement { padding: 22px 20px; }
   .mm-result { padding: 22px 18px; }
   .ts-result, .vl-head { padding: 22px 18px; }
+  .res-card { flex-direction: column; align-items: stretch; }
+  .res-actions { justify-content: space-between; }
   .ts-top { grid-template-columns: 1fr; }
   .ts-grid { max-width: 260px; }
   .mm-bar { grid-template-columns: 70px 1fr 48px; gap: 8px; }
@@ -368,8 +399,10 @@ a.tool:hover { border-color: var(--brand); box-shadow: 0 8px 24px rgba(0, 34, 10
 }
 
 /* ---------- Print: just the summary ---------- */
+@media (max-width: 420px) { .appbar-install { display: none !important; } .appbar-brand span { font-size: 16px; } }
+
 @media print {
-  .nav, .appbar, .footer, .ex-head .back, .progress, .step-count, .nav-btns, .done-actions, .saved-note, .tk-cta { display: none !important; }
+  .view-banner, .saved-to, .nav, .appbar, .footer, .ex-head .back, .progress, .step-count, .nav-btns, .done-actions, .saved-note, .tk-cta { display: none !important; }
   .ex-head { background: none; border: 0; padding: 0 0 8px; }
   .section { padding: 0; }
   body { font-size: 12pt; }

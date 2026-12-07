@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="toolkit.css">
 </head>
-<body data-tool="micromanagement">
+<body data-tool="micromanagement" data-title="Micromanagement Styles Quiz">
 <!--
   DRAFT for Meara's review (2026-11-27). Statements and result copy were drafted from her
   "Micromanagement Quiz Making Template" and quiz notes. Scoring: Never 0, Rarely 1, Usually 2,
@@ -31,6 +31,7 @@
   <div class="appbar-inner">
     <a class="appbar-brand" href="index.html"><img src="icons/mark-192.png" alt="" width="36" height="36"><span>The Candor Toolkit</span></a>
     <div class="appbar-actions">
+      <a class="appbar-results" href="results.html">My results</a>
       <button class="appbar-install" type="button" data-install hidden>Get the app</button>
       <a class="appbar-site" href="../index.html">Candor website</a>
     </div>
@@ -207,7 +208,7 @@
     }).join('') + '</div>';
     var low = max <= 4 ? '<p class="mm-low">Your scores are low across the board: micromanagement doesn’t look like a strong pattern for you right now. Read on for the style you lean toward most, and what to watch for under pressure.</p>' : '';
     box.className = 'mm-result ' + STYLES[top[0]].color;
-    box.innerHTML = '<div class="mm-head"><small>' + lead + '</small><h2>' + title + '</h2></div>' + bars + low +
+    box.innerHTML = '<div class="mm-head"><small>' + lead + '</small><h2>' + title + '</h2></div>' + '<span data-headline hidden>' + title + ' · ' + max + '/12</span>' + bars + low +
       top.map(function (k) {
         return '<section class="mm-style ' + STYLES[k].color + '">' + (top.length > 1 ? '<h3>' + STYLES[k].name + '</h3>' : '') + card(STYLES[k]) + '</section>';
       }).join('');

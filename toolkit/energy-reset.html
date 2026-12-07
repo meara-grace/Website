@@ -26,6 +26,7 @@
   <div class="appbar-inner">
     <a class="appbar-brand" href="index.html"><img src="icons/mark-192.png" alt="" width="36" height="36"><span>The Candor Toolkit</span></a>
     <div class="appbar-actions">
+      <a class="appbar-results" href="results.html">My results</a>
       <button class="appbar-install" type="button" data-install hidden>Get the app</button>
       <a class="appbar-site" href="../index.html">Candor website</a>
     </div>
@@ -216,7 +217,7 @@ document.addEventListener('toolkit:results', function (e) {
   else if (t && t <= 2 && nd) insight += ' The good news: draining work isn’t taking up much of your time.';
   insight = '<p class="em-insight">' + insight + '</p>';
   var meter = t ? '<div class="em-meter"><span>Time on draining activities</span><div class="bar"><i style="width:' + (t * 20) + '%"></i></div><b>' + t + ' / 5</b></div>' : '';
-  document.getElementById('energy-map').innerHTML = '<small>Your energy map</small><div class="em-cols">' +
+  document.getElementById('energy-map').innerHTML = '<span data-headline hidden>Fuels ' + nf + ' · Neutral ' + cols['Neutral'].length + ' · Drains ' + nd + '</span><small>Your energy map</small><div class="em-cols">' +
     col('Fuels me', 'fuel', cols['Fuels me']) + col('Neutral', 'neutral', cols['Neutral']) + col('Drains me', 'drain', cols['Drains me']) + '</div>' + meter + insight;
   document.getElementById('delegate-tip').hidden = !/delegate|restructure/.test(a['can-shift'] || '');
 });

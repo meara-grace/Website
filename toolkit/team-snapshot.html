@@ -32,6 +32,7 @@
   <div class="appbar-inner">
     <a class="appbar-brand" href="index.html"><img src="icons/mark-192.png" alt="" width="36" height="36"><span>The Candor Toolkit</span></a>
     <div class="appbar-actions">
+      <a class="appbar-results" href="results.html">My results</a>
       <button class="appbar-install" type="button" data-install hidden>Get the app</button>
       <a class="appbar-site" href="../index.html">Candor website</a>
     </div>
@@ -231,6 +232,7 @@
       (growth.length ? '<h4>Where to start</h4><p>These statements scored lowest. They’re the best place to begin the conversation:</p>' + list(growth) : '');
 
     box.innerHTML = '<div class="ts-top"><div><small>Your team’s zone</small><h2>' + z.name + '</h2>' +
+      '<span data-headline hidden>' + z.name + ' · ' + score.perf + '/15 performance, ' + score.wb + '/15 well-being</span>' +
       '<p class="ts-sub">' + z.perf + ' · ' + z.wb + '</p>' +
       '<div class="ts-scores"><span><b>' + score.perf + '</b>/15 performance</span><span><b>' + score.wb + '</b>/15 well-being</span></div></div>' +
       grid + '</div>' + nearNote + '<section class="mm-style">' + body(z) + mine + '</section>';

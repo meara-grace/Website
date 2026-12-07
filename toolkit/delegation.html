@@ -26,6 +26,7 @@
   <div class="appbar-inner">
     <a class="appbar-brand" href="index.html"><img src="icons/mark-192.png" alt="" width="36" height="36"><span>The Candor Toolkit</span></a>
     <div class="appbar-actions">
+      <a class="appbar-results" href="results.html">My results</a>
       <button class="appbar-install" type="button" data-install hidden>Get the app</button>
       <a class="appbar-site" href="../index.html">Candor website</a>
     </div>
@@ -156,6 +157,7 @@ document.addEventListener('toolkit:results', function (e) {
   function v(k, fb) { return a[k] ? '<mark>' + esc(a[k]) + '</mark>' : '<span class="blank">' + fb + '</span>'; }
   var m = a.manager ? esc(a.manager) : 'The manager', r = a.report ? esc(a.report) : 'the direct report';
   document.getElementById('agreement').innerHTML =
+    '<span data-headline hidden>' + esc(a.task || a.authority || 'Delegation agreement') + (a.report ? ' · with ' + esc(a.report) : '') + '</span>' +
     '<small>Delegation agreement</small>' +
     (a.task ? '<h3>' + esc(a.task) + '</h3>' : '') +
     '<p><strong>Authority.</strong> ' + m + ' gives ' + r + ' authority for ' + v('authority', '(not yet named)') + '.</p>' +

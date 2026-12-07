@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PREVIEW: remove this robots line at launch -->
+<meta name="robots" content="noindex, nofollow">
+<title>My results | The Candor Toolkit</title>
+<meta name="description" content="Your saved results from the Candor Toolkit, kept on this device.">
+<link rel="icon" href="icons/favicon-64.png">
+<link rel="manifest" href="app.webmanifest">
+<meta name="theme-color" content="#00226d">
+<link rel="apple-touch-icon" href="icons/app-apple-touch.png">
+<meta name="apple-mobile-web-app-title" content="Candor Toolkit">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="toolkit.css">
+</head>
+<body class="results-page">
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <a class="appbar-brand" href="index.html"><img src="icons/mark-192.png" alt="" width="36" height="36"><span>The Candor Toolkit</span></a>
+    <div class="appbar-actions">
+      <button class="appbar-install" type="button" data-install hidden>Get the app</button>
+      <a class="appbar-site" href="../index.html">Candor website</a>
+    </div>
+  </div>
+</header>
+
+<header class="ex-head">
+  <div class="narrow">
+    <a class="back" href="index.html">← The Candor Toolkit</a>
+    <h1>My results</h1>
+    <p>Every exercise you finish is saved here, so you can look back and see how things change.</p>
+  </div>
+</header>
+
+<main class="section">
+  <div class="narrow">
+    <div id="filters" class="res-filters" hidden></div>
+    <div id="list" class="res-list" aria-live="polite"></div>
+    <div class="res-note">
+      <p><strong>Your results stay on this device.</strong> They aren’t sent anywhere, and they won’t appear on your other devices or browsers. Clearing your browser data erases them, so print or save the ones you want to keep as a PDF.</p>
+      <button class="btn ghost" type="button" id="clear-all" hidden>Delete all results</button>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© 2026 Work with Candor, LLC</p>
+</footer>
+
+<dialog id="install-help" class="install-help" aria-labelledby="ih-title">
+  <div class="ih-card">
+    <img src="icons/mark-192.png" alt="" width="64" height="64">
+    <h2 id="ih-title">Add the Candor Toolkit</h2>
+    <p>Keep the toolkit on your phone or computer, one tap away, even offline.</p>
+    <ol></ol>
+    <button class="btn" type="button" data-close>Got it</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  var HKEY = 'candor-toolkit:history';
+  var list = document.getElementById('list');
+  var filters = document.getElementById('filters');
+  var clearAll = document.getElementById('clear-all');
+  var filter = '';
+
+  function read() { try { return JSON.parse(localStorage.getItem(HKEY)) || []; } catch (e) { return []; } }
+  function write(h) { try { localStorage.setItem(HKEY, JSON.stringify(h)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function date(t) { return new Date(t).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); }
+
+  function render() {
+    var hist = read().sort(function (a, b) { return (b.updated || b.created) - (a.updated || a.created); });
+    clearAll.hidden = !hist.length;
+
+    // Tool filter chips, only when there are results from more than one tool
+    var tools = [];
+    hist.forEach(function (e) { if (!tools.some(function (t) { return t.tool === e.tool; })) tools.push({ tool: e.tool, title: e.title }); });
+    if (filter && !tools.some(function (t) { return t.tool === filter; })) filter = '';
+    filters.hidden = tools.length < 2;
+    filters.innerHTML = tools.length < 2 ? '' :
+      '<button type="button" data-filter=""' + (filter ? '' : ' aria-pressed="true"') + '>All</button>' +
+      tools.map(function (t) {
+        return '<button type="button" data-filter="' + esc(t.tool) + '"' + (filter === t.tool ? ' aria-pressed="true"' : '') + '>' + esc(t.title) + '</button>';
+      }).join('');
+
+    var shown = hist.filter(function (e) { return !filter || e.tool === filter; });
+    if (!hist.length) {
+      list.innerHTML = '<div class="res-empty"><h2>No saved results yet</h2><p>When you finish an exercise, your result is saved here automatically.</p><a class="btn" href="index.html">Explore the toolkit</a></div>';
+      return;
+    }
+    list.innerHTML = shown.map(function (e) {
+      var same = hist.filter(function (x) { return x.tool === e.tool; }).length;
+      return '<article class="res-card">' +
+        '<div class="res-main"><p class="res-tool">' + esc(e.title) + '</p>' +
+        '<h2>' + esc(e.headline || 'Finished') + '</h2>' +
+        '<p class="res-date">' + date(e.updated || e.created) + '</p></div>' +
+        '<div class="res-actions"><a class="btn" href="' + esc(e.tool) + '.html?run=' + encodeURIComponent(e.id) + '">View</a>' +
+        '<button class="res-delete" type="button" data-delete="' + esc(e.id) + '" aria-label="Delete this ' + esc(e.title) + ' result">Delete</button></div>' +
+        '</article>';
+    }).join('');
+  }
+
+  filters.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-filter]'); if (!b) return;
+    filter = b.getAttribute('data-filter'); render();
+  });
+  list.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-delete]'); if (!b) return;
+    if (!window.confirm('Delete this result? This can’t be undone.')) return;
+    var id = b.getAttribute('data-delete');
+    write(read().filter(function (e) { return e.id !== id; }));
+    render();
+  });
+  clearAll.addEventListener('click', function () {
+    if (!window.confirm('Delete all your saved results from this device? This can’t be undone.')) return;
+    write([]); render();
+  });
+  window.addEventListener('pageshow', render); // fresh list when coming back from a result
+  render();
+})();
+</script>
+</body>
+</html>
