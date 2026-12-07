@@ -124,6 +124,7 @@
     </section>
 
     <section class="step" data-summary>
+      <div class="vl-head" id="vl-head"></div>
       <div class="track" id="track">
         <img src="../images/toolkit/victory-lap.jpg" alt="Your Victory Lap racetrack" width="1400" height="1082">
         <span class="chip" data-spot="self" style="left:50%;top:10%"></span>
@@ -170,6 +171,18 @@
 <script>
 document.addEventListener('toolkit:results', function (e) {
   var a = e.detail;
+  var esc = window.CandorToolkit.esc;
+  var groups = ['self-why', 'team-name', 'manager-name', 'internal-name', 'external-name'].filter(function (k) { return a[k]; }).length;
+  var wins = (a.victories || '').split('\n').filter(function (l) { return l.trim(); }).length;
+  var head = '<small>Your Victory Lap</small>';
+  if (!groups && !wins) {
+    head += '<h2>Your lap is waiting</h2><p>Add the people you appreciate and the wins you share, then come back here to see your lap.</p>';
+  } else {
+    head += '<h2>' + (groups === 5 ? 'Lap complete!' : 'Your lap so far') + '</h2><div class="vl-counts"><span><b>' + groups + '</b> of 5 groups recognized</span><span><b>' + wins + '</b> shared ' + (wins === 1 ? 'victory' : 'victories') + '</span></div>' +
+      (a.celebrating ? '<p class="vl-today">Today you’re celebrating: ' + esc(a.celebrating) + '</p>' : '') +
+      (a['continue'] ? '<p>Keep the laps going: ' + esc(a['continue']) + '</p>' : '<p>Make it a habit: a quick victory lap at your next team meeting keeps the momentum going.</p>');
+  }
+  document.getElementById('vl-head').innerHTML = head;
   var vals = {
     self: a['self-why'] ? 'You ✓' : '',
     team: a['team-name'], manager: a['manager-name'], internal: a['internal-name'], external: a['external-name'],

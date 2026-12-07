@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PREVIEW: remove this robots line at launch -->
+<meta name="robots" content="noindex, nofollow">
+<title>Team Snapshot | The Candor Toolkit</title>
+<meta name="description" content="Assess your team’s performance and well-being in three minutes. A free pulse check from the Candor Toolkit.">
+<link rel="icon" href="icons/favicon-64.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#00226d">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Candor Toolkit">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="toolkit.css">
+</head>
+<body data-tool="team-snapshot">
+<!--
+  Statements are Meara's, from her "Candor Team Snapshot" Google Form (Never 0 to Always 3).
+  Zones and each zone's focus come from her "Big Picture Teams Quadrant" deck.
+  DRAFT for Meara's review (2026-12-07): the zone names, descriptions and tips.
+  Scoring: each dimension 0-15; 8 or more counts as high.
+-->
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <a class="appbar-brand" href="index.html"><img src="icons/icon-192.png" alt="" width="36" height="36"><span>The Candor Toolkit</span></a>
+    <div class="appbar-actions">
+      <button class="appbar-install" type="button" data-install hidden>Get the app</button>
+      <a class="appbar-site" href="../index.html">Candor website</a>
+    </div>
+  </div>
+</header>
+
+<header class="ex-head">
+  <div class="narrow">
+    <a class="back" href="index.html">← The Candor Toolkit</a>
+    <h1>Team Snapshot</h1>
+    <p>How’s your team really doing?</p>
+  </div>
+</header>
+
+<main class="section">
+  <div class="narrow">
+    <div class="progress" aria-hidden="true"></div>
+    <p class="step-count"></p>
+
+    <section class="step" data-title="Introduction">
+      <h2>A pulse check, not a test</h2>
+      <figure class="ex-figure"><img src="../images/toolkit/team-snapshot.svg" alt="How’s your team really doing? A performance and well-being quadrant" width="1600" height="900"></figure>
+      <p>This quick check-in gives you a snapshot of where your team stands across two critical dimensions: <strong>performance</strong> and <strong>well-being</strong>.</p>
+      <p>You’ll land in one of four Candor Team Snapshot zones, each with its own challenges, strengths, and leadership focus.</p>
+      <p class="lede">You’ll rate 10 statements about your team. Be honest, be curious, and use your result as a springboard for insight and action. It takes about 3 minutes.</p>
+    </section>
+
+    <section class="step" data-title="Performance">
+      <p class="stage-tag">Performance · 1 of 2</p>
+      <h2>How often is this true for your team?</h2>
+      <div class="quiz-q" data-dim="perf"><span class="label" id="p1-l">1. We follow through on team decisions and plans of action.</span><div class="scale freq" role="radiogroup" aria-labelledby="p1-l" data-field="p1" data-choice data-label="We follow through on team decisions and plans of action."></div></div>
+      <div class="quiz-q" data-dim="perf"><span class="label" id="p2-l">2. Our goals and priorities are clear, and regularly revisited.</span><div class="scale freq" role="radiogroup" aria-labelledby="p2-l" data-field="p2" data-choice data-label="Our goals and priorities are clear, and regularly revisited."></div></div>
+      <div class="quiz-q" data-dim="perf"><span class="label" id="p3-l">3. We address misalignment or missed expectations directly.</span><div class="scale freq" role="radiogroup" aria-labelledby="p3-l" data-field="p3" data-choice data-label="We address misalignment or missed expectations directly."></div></div>
+      <div class="quiz-q" data-dim="perf"><span class="label" id="p4-l">4. Team members know how decisions get made and who owns what.</span><div class="scale freq" role="radiogroup" aria-labelledby="p4-l" data-field="p4" data-choice data-label="Team members know how decisions get made and who owns what."></div></div>
+      <div class="quiz-q" data-dim="perf"><span class="label" id="p5-l">5. We make steady progress on the work that matters most.</span><div class="scale freq" role="radiogroup" aria-labelledby="p5-l" data-field="p5" data-choice data-label="We make steady progress on the work that matters most."></div></div>
+    </section>
+
+    <section class="step" data-title="Well-being">
+      <p class="stage-tag">Well-being · 2 of 2</p>
+      <h2>How often is this true for your team?</h2>
+      <div class="quiz-q" data-dim="wb"><span class="label" id="w1-l">6. People on our team treat each other with respect, even under stress.</span><div class="scale freq" role="radiogroup" aria-labelledby="w1-l" data-field="w1" data-choice data-label="People on our team treat each other with respect, even under stress."></div></div>
+      <div class="quiz-q" data-dim="wb"><span class="label" id="w2-l">7. Team members feel safe raising concerns, even difficult ones.</span><div class="scale freq" role="radiogroup" aria-labelledby="w2-l" data-field="w2" data-choice data-label="Team members feel safe raising concerns, even difficult ones."></div></div>
+      <div class="quiz-q" data-dim="wb"><span class="label" id="w3-l">8. We celebrate progress, appreciate contributions, and acknowledge effort.</span><div class="scale freq" role="radiogroup" aria-labelledby="w3-l" data-field="w3" data-choice data-label="We celebrate progress, appreciate contributions, and acknowledge effort."></div></div>
+      <div class="quiz-q" data-dim="wb"><span class="label" id="w4-l">9. Workload and pace feel sustainable, for most of the team.</span><div class="scale freq" role="radiogroup" aria-labelledby="w4-l" data-field="w4" data-choice data-label="Workload and pace feel sustainable, for most of the team."></div></div>
+      <div class="quiz-q" data-dim="wb"><span class="label" id="w5-l">10. People stay open to feedback and show curiosity, not defensiveness.</span><div class="scale freq" role="radiogroup" aria-labelledby="w5-l" data-field="w5" data-choice data-label="People stay open to feedback and show curiosity, not defensiveness."></div></div>
+    </section>
+
+    <section class="step" data-summary>
+      <div class="ts-result" id="ts-result"></div>
+      <div class="done-actions">
+        <button class="btn" type="button" data-action="print">Print or save as PDF</button>
+        <button class="btn ghost" type="button" data-action="restart">Start over</button>
+      </div>
+      <details class="mm-all">
+        <summary>About all four zones</summary>
+        <div id="ts-all"></div>
+      </details>
+      <div class="summary" id="summary"></div>
+      <div class="tk-cta">
+        <p>Want to keep going? <a class="text-link" href="index.html">Explore the rest of the Candor Toolkit →</a></p>
+      </div>
+    </section>
+
+    <div class="nav-btns">
+      <button class="btn ghost" type="button" id="back">Back</button>
+      <button class="btn" type="button" id="next">Next</button>
+    </div>
+    <p class="saved-note">Your answers are saved on this device only.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© 2026 Work with Candor, LLC</p>
+</footer>
+
+<dialog id="install-help" class="install-help" aria-labelledby="ih-title">
+  <div class="ih-card">
+    <img src="icons/icon-192.png" alt="" width="64" height="64">
+    <h2 id="ih-title">Add the Candor Toolkit</h2>
+    <p>Keep the toolkit on your phone or computer, one tap away, even offline.</p>
+    <ol></ol>
+    <button class="btn" type="button" data-close>Got it</button>
+  </div>
+</dialog>
+
+<script>
+/* Build the Never / Rarely / Usually / Always options before toolkit.js restores saved answers. */
+(function () {
+  var opts = ['Never', 'Rarely', 'Usually', 'Always'];
+  Array.prototype.forEach.call(document.querySelectorAll('.scale.freq'), function (g) {
+    var name = g.getAttribute('data-field');
+    g.innerHTML = opts.map(function (o) {
+      return '<label><input type="radio" name="' + name + '" value="' + o + '"><span>' + o + '</span></label>';
+    }).join('');
+  });
+})();
+</script>
+<script src="toolkit.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var POINTS = { Never: 0, Rarely: 1, Usually: 2, Always: 3 };
+  var HIGH = 8; // of 15
+  // Zones and focus areas from Meara's "Big Picture Teams Quadrant" deck.
+  var ZONES = {
+    thriving: {
+      n: 2, name: 'Thriving', perf: 'High performance', wb: 'High well-being',
+      about: 'Your team is delivering, and people are doing well. That combination is rare, and it takes intention to keep it.',
+      focus: '<strong>Sustain your values and ways of working.</strong> Keep doing what builds trust and well-being, and keep the habits that help the team act in alignment.',
+      tips: [
+        'Name out loud what’s working, so the team knows what to protect.',
+        'Keep celebrating progress and effort, especially when things get busy.',
+        'Check in on pace and workload before it slips, not after.'
+      ],
+      next: { href: 'victory-lap.html', label: 'Victory Lap', why: 'to celebrate what’s working and reinforce it.' }
+    },
+    hot: {
+      n: 1, name: 'Running Hot', perf: 'High performance', wb: 'Low well-being',
+      about: 'Your team gets results, but it may be costing people more than it should. High performance without well-being is hard to sustain: watch for burnout, turnover, and quiet withdrawal.',
+      focus: '<strong>A core value.</strong> Focus on behaviors that demonstrate a core value and improve personal well-being, such as integrity, trust, and empathy.',
+      tips: [
+        'Make it safe to raise concerns, and thank people when they do.',
+        'Acknowledge effort, not just outcomes.',
+        'Take an honest look at workload and pace together, and decide what can wait.'
+      ],
+      next: { href: 'energy-reset.html', label: 'Leadership Energy Reset', why: 'to see where your energy, and your team’s, is really going.' }
+    },
+    comfortable: {
+      n: 4, name: 'Comfortable', perf: 'Low performance', wb: 'High well-being',
+      about: 'People like working together and feel safe, but progress is slower than it could be. That goodwill is a strong foundation. Now the team needs clarity to turn it into results.',
+      focus: '<strong>A way of working.</strong> Focus on a process or behavior that improves aligned action, such as authority, decision-making, and success metrics.',
+      tips: [
+        'Clarify who owns what, and how decisions get made.',
+        'Agree on a few clear priorities, and revisit them regularly.',
+        'Address missed expectations directly. Being kind isn’t the same as avoiding hard conversations.'
+      ],
+      next: { href: 'delegation.html', label: 'Delegation Conversation', why: 'to make ownership and accountability clear.' }
+    },
+    reset: {
+      n: 3, name: 'Reset', perf: 'Low performance', wb: 'Low well-being',
+      about: 'Your team is under strain on both fronts: results and well-being. That’s a signal, not a verdict. Teams can turn this around, and it starts with the leader.',
+      focus: '<strong>Both a core value and a way of working.</strong> This requires the team leader’s commitment and participation in both focus areas.',
+      tips: [
+        'Start with one honest conversation about how things are really going.',
+        'Choose one priority and one team behavior to work on together.',
+        'Celebrate small wins early to rebuild momentum and trust.'
+      ],
+      next: { href: 'delegation.html', label: 'Delegation Conversation', why: 'to reset ownership and accountability, one agreement at a time.' }
+    }
+  };
+  var ORDER = ['hot', 'thriving', 'reset', 'comfortable']; // grid order: top-left, top-right, bottom-left, bottom-right
+
+  function body(z) {
+    return '<p class="mm-intro">' + z.about + '</p>' +
+      '<h4>Where to focus</h4><p>' + z.focus + '</p>' +
+      '<h4>Try this</h4><ul class="mm-tips">' + z.tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+      '<p class="mm-next">Next step: try the <a class="text-link" href="' + z.next.href + '">' + z.next.label + '</a> ' + z.next.why + '</p>';
+  }
+
+  document.getElementById('ts-all').innerHTML = ['thriving', 'hot', 'comfortable', 'reset'].map(function (k) {
+    var z = ZONES[k];
+    return '<section class="mm-style"><h3>' + z.name + ' <small>' + z.perf + ' · ' + z.wb + '</small></h3>' + body(z) + '</section>';
+  }).join('');
+
+  document.addEventListener('toolkit:results', function (e) {
+    var a = e.detail, esc = window.CandorToolkit.esc, score = { perf: 0, wb: 0 }, answered = 0, items = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.quiz-q'), function (q) {
+      var f = q.querySelector('[data-field]'), v = a[f.getAttribute('data-field')];
+      if (v in POINTS) {
+        score[q.getAttribute('data-dim')] += POINTS[v]; answered++;
+        items.push({ text: f.getAttribute('data-label'), pts: POINTS[v] });
+      }
+    });
+    var box = document.getElementById('ts-result');
+    if (answered < 10) {
+      box.innerHTML = '<small>Almost there</small><h2>Rate all 10 statements to see your zone</h2><p>You’ve rated ' + answered + ' of 10. Use Back to finish the rest.</p>';
+      return;
+    }
+    var hp = score.perf >= HIGH, hw = score.wb >= HIGH;
+    var key = hp ? (hw ? 'thriving' : 'hot') : (hw ? 'comfortable' : 'reset');
+    var z = ZONES[key];
+
+    var grid = '<div class="ts-grid" role="img" aria-label="Your team is in the ' + z.name + ' zone: performance ' + score.perf + ' of 15, well-being ' + score.wb + ' of 15.">' +
+      '<span class="ts-axis y">Performance</span><span class="ts-axis x">Well-being</span>' +
+      ORDER.map(function (k) { return '<div class="ts-cell' + (k === key ? ' on' : '') + '">' + ZONES[k].name + '</div>'; }).join('') +
+      '<i class="ts-dot" style="left:' + (score.wb / 15 * 100) + '%;bottom:' + (score.perf / 15 * 100) + '%"></i></div>';
+
+    var near = [];
+    if (Math.abs(score.perf - 7.5) <= 1) near.push('performance');
+    if (Math.abs(score.wb - 7.5) <= 1) near.push('well-being');
+    var nearNote = near.length ? '<p class="mm-low">Your ' + near.join(' and ') + ' score is close to the line, so you may also recognize your team in a neighboring zone.</p>' : '';
+
+    var strengths = items.filter(function (i) { return i.pts === 3; });
+    var growth = items.filter(function (i) { return i.pts <= 1; }).sort(function (x, y) { return x.pts - y.pts; }).slice(0, 3);
+    var list = function (arr) { return '<ul class="mm-tips">' + arr.map(function (i) { return '<li>' + esc(i.text) + '</li>'; }).join('') + '</ul>'; };
+    var mine = (strengths.length ? '<h4>Your team’s strengths</h4>' + list(strengths) : '') +
+      (growth.length ? '<h4>Where to start</h4><p>These statements scored lowest. They’re the best place to begin the conversation:</p>' + list(growth) : '');
+
+    box.innerHTML = '<div class="ts-top"><div><small>Your team’s zone</small><h2>' + z.name + '</h2>' +
+      '<p class="ts-sub">' + z.perf + ' · ' + z.wb + '</p>' +
+      '<div class="ts-scores"><span><b>' + score.perf + '</b>/15 performance</span><span><b>' + score.wb + '</b>/15 well-being</span></div></div>' +
+      grid + '</div>' + nearNote + '<section class="mm-style">' + body(z) + mine + '</section>';
+  });
+})();
+</script>
+</body>
+</html>

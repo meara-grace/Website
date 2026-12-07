@@ -5,7 +5,7 @@
  * in the background.
  * Bump VERSION when adding new pages to PRECACHE.
  */
-var VERSION = 'candor-toolkit-v4';
+var VERSION = 'candor-toolkit-v5';
 var PRECACHE = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ var PRECACHE = [
   './delegation.html',
   './winter-solstice.html',
   './micromanagement.html',
+  './team-snapshot.html',
   './toolkit.css',
   './toolkit.js',
   './app.js',
