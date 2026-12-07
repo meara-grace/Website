@@ -5,7 +5,7 @@
  * in the background.
  * Bump VERSION when adding new pages to PRECACHE.
  */
-var VERSION = 'candor-toolkit-v5';
+var VERSION = 'candor-toolkit-v6';
 var PRECACHE = [
   './',
   './index.html',
@@ -21,6 +21,8 @@ var PRECACHE = [
   './app.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
+  './icons/mark-192.png',
+  './icons/favicon-64.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   '../style.css',
