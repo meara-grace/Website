@@ -204,28 +204,6 @@ a.tool:hover { border-color: var(--brand); box-shadow: 0 8px 24px rgba(0, 34, 10
 .checks li { position: relative; padding-left: 30px; margin: 0 0 8px; }
 .checks li::before { content: "\2713"; position: absolute; left: 4px; color: var(--orange); font-weight: 700; }
 
-/* ---------- Winter Solstice ---------- */
-.prompt textarea.burn-paper { background: #fffaf0; font-family: "Lora", Georgia, serif; }
-.prompt textarea.burn-paper.burning { animation: burn 1.8s ease-in forwards; }
-@keyframes burn {
-  0% { box-shadow: 0 0 0 rgba(255,108,0,0); }
-  30% { box-shadow: 0 0 24px 4px rgba(255,108,0,.7); background: #ffe2c4; color: #8a3b00; }
-  100% { opacity: 0; transform: translateY(-40px) scale(.96); filter: blur(6px); box-shadow: 0 0 60px 20px rgba(255,108,0,0); }
-}
-.burn-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 14px 0 10px; }
-.burn-done { margin: 0; color: var(--brand); font-family: "Lora", Georgia, serif; font-style: italic; }
-.burn-done[hidden] { display: none; }
-.candle { width: 56px; margin: 0 auto 22px; display: flex; flex-direction: column; align-items: center; }
-.candle .flame {
-  width: 22px; height: 36px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: radial-gradient(circle at 50% 70%, #fff6d8 0%, #ffd166 35%, var(--orange) 75%, transparent 76%);
-  box-shadow: 0 0 30px 10px rgba(255,170,60,.35); animation: flicker 2.4s ease-in-out infinite; transform-origin: 50% 100%;
-}
-.candle .wax { width: 34px; height: 64px; margin-top: 2px; border-radius: 6px 6px 3px 3px; background: linear-gradient(90deg, #e9e4f5, #fff 45%, #d9d3ea); border: 1px solid var(--line); }
-@keyframes flicker { 0%, 100% { transform: scale(1) rotate(-1deg); } 30% { transform: scale(1.06, .95) rotate(2deg); } 60% { transform: scale(.95, 1.05) rotate(-2deg); } }
-.solstice-card .released-line { margin: 10px 0 0; color: #dfe3f5; }
-.word-card.solstice-card .intent { font-size: clamp(26px, 4.5vw, 38px); text-transform: none; letter-spacing: 0; margin-top: 14px; }
-
 /* ---------- Delegation ---------- */
 .stages { list-style: none; counter-reset: s; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .stages li { counter-increment: s; background: var(--soft); border: 1px solid var(--line); border-top: 4px solid var(--orange); border-radius: 12px; padding: 16px; }
