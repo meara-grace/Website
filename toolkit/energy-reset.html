@@ -19,6 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="toolkit.css">
+<link rel="stylesheet" href="report.css">
 </head>
 <body data-tool="energy-reset">
 
@@ -26,6 +27,7 @@
   <div class="appbar-inner">
     <a class="appbar-brand" href="index.html"><img src="icons/mark-192.png" alt="" width="36" height="36"><span>The Candor Toolkit</span></a>
     <div class="appbar-actions">
+      <a class="appbar-home" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v9.5h12V10M10 19.5v-5h4v5"/></svg>Home</a>
       <a class="appbar-results" href="results.html">My results</a>
       <button class="appbar-install" type="button" data-install hidden>Get the app</button>
       <a class="appbar-site" href="../index.html">Candor website</a>
@@ -35,7 +37,7 @@
 
 <header class="ex-head">
   <div class="narrow">
-    <a class="back" href="index.html">← The Candor Toolkit</a>
+    <a class="back" href="index.html">← All tools</a>
     <h1>Leadership Energy Reset</h1>
     <p>Understand where your energy goes and make intentional shifts.</p>
   </div>
@@ -143,25 +145,14 @@
     </section>
 
     <section class="step" data-summary>
-      <div class="energy-map" id="energy-map"></div>
-      <div class="review">
-        <h3>Review your results</h3>
-        <ul>
-          <li><strong>Any surprises?</strong> Did something drain or energize you more than you expected?</li>
-          <li><strong>Where’s the imbalance?</strong> Are you over-investing in draining tasks while neglecting the ones that fuel you and matter most to your goals?</li>
-          <li><strong>What can you shift?</strong> Do you consider energy when you plan your schedule and set priorities?</li>
-          <li><strong>What’s one step you can take this week?</strong></li>
-        </ul>
-        <p class="tagline">Lead with energy, not exhaustion. You’ve got this!</p>
-        <p class="delegate-tip" id="delegate-tip" hidden>Ready to hand something off? Try the <a class="text-link" href="delegation.html">Delegation Conversation</a>.</p>
-      </div>
+      <div id="tool-report"></div>
       <div class="done-actions">
         <button class="btn" type="button" data-action="print">Print or save as PDF</button>
         <button class="btn ghost" type="button" data-action="restart">Start over</button>
       </div>
-      <div class="summary" id="summary"></div>
-      <div class="tk-cta">
-        <p>Want to keep going? <a class="text-link" href="index.html">Explore the rest of the Candor Toolkit →</a></p>
+      <div class="tk-cta home-cta">
+        <p>Want to keep going? Explore the rest of the Candor Toolkit.</p>
+        <a class="btn" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v9.5h12V10M10 19.5v-5h4v5"/></svg>Back to home</a>
       </div>
     </section>
 
@@ -188,38 +179,74 @@
 </dialog>
 
 <script src="toolkit.js"></script>
+<script src="report.js"></script>
 <script src="app.js"></script>
 <script>
 document.addEventListener('toolkit:results', function (e) {
-  var a = e.detail, esc = window.CandorToolkit.esc;
+  var a = e.detail, R = window.CandorReport, esc = R.esc;
   var cols = { 'Fuels me': [], 'Neutral': [], 'Drains me': [] };
   Array.prototype.forEach.call(document.querySelectorAll('[data-activity]'), function (row) {
     var k = row.getAttribute('data-field'), r = a[k];
     var name = row.getAttribute('data-activity') === 'Other' ? (a.other || '') : row.getAttribute('data-activity');
     if (r && name) cols[r].push(name);
   });
-  function col(title, cls, list) {
-    return '<div class="em-col ' + cls + '"><h4>' + title + ' <span>' + list.length + '</span></h4>' +
-      (list.length ? '<ul>' + list.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '<p class="none">None rated</p>') + '</div>';
-  }
   var t = parseInt(a['drain-time'], 10);
-  var nf = cols['Fuels me'].length, nd = cols['Drains me'].length, insight;
-  if (!nf && !nd && !cols['Neutral'].length) {
+  var nf = cols['Fuels me'].length, nn = cols['Neutral'].length, nd = cols['Drains me'].length, total = nf + nn + nd;
+  var insight, title;
+  function count(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+  if (!total) {
+    title = 'Your map is waiting';
     insight = 'Rate your activities on the Energy Snapshot step to see your energy map.';
   } else if (nd > nf) {
-    insight = 'More of your work drains you than fuels you (' + nd + ' drains, ' + nf + ' fuels). That’s a path to exhaustion, so look first at what you can delegate, restructure, or rethink.';
+    title = 'More drains than fuels';
+    insight = 'More of your work drains you than fuels you (' + count(nd, 'drain') + ', ' + count(nf, 'fuel') + '). That’s a path to exhaustion, so look first at what you can delegate, restructure, or rethink.';
   } else if (nf > nd) {
-    insight = 'More of your work fuels you than drains you (' + nf + ' fuels, ' + nd + ' drains). Protect that balance, and keep an eye on the drains so they don’t creep up.';
+    title = 'More fuels than drains';
+    insight = 'More of your work fuels you than drains you (' + count(nf, 'fuel') + ', ' + count(nd, 'drain') + '). Protect that balance, and keep an eye on the drains so they don’t creep up.';
   } else {
+    title = 'Evenly balanced';
     insight = 'Your fuels and drains are evenly balanced (' + nf + ' each). Small shifts can tip the balance in your favor.';
   }
   if (t >= 4 && nd) insight += ' You also said you’re spending a lot of time on draining work, so that’s the place to start.';
   else if (t && t <= 2 && nd) insight += ' The good news: draining work isn’t taking up much of your time.';
-  insight = '<p class="em-insight">' + insight + '</p>';
-  var meter = t ? '<div class="em-meter"><span>Time on draining activities</span><div class="bar"><i style="width:' + (t * 20) + '%"></i></div><b>' + t + ' / 5</b></div>' : '';
-  document.getElementById('energy-map').innerHTML = '<span data-headline hidden>Fuels ' + nf + ' · Neutral ' + cols['Neutral'].length + ' · Drains ' + nd + '</span><small>Your energy map</small><div class="em-cols">' +
-    col('Fuels me', 'fuel', cols['Fuels me']) + col('Neutral', 'neutral', cols['Neutral']) + col('Drains me', 'drain', cols['Drains me']) + '</div>' + meter + insight;
-  document.getElementById('delegate-tip').hidden = !/delegate|restructure/.test(a['can-shift'] || '');
+
+  var BLUE = '#2d3b9d', GREY = '#a9b4e8', ORANGE = '#ff6c00';
+  var panel = total ? R.donut([{ n: nf, color: BLUE }, { n: nn, color: GREY }, { n: nd, color: ORANGE }], total, total === 1 ? 'activity' : 'activities') +
+    '<div class="rp-legend"><span style="--k:' + BLUE + '">' + count(nf, 'fuel') + '</span><span style="--k:' + GREY + '">' + nn + ' neutral</span><span style="--k:' + ORANGE + '">' + count(nd, 'drain') + '</span></div>' : '';
+  var html = R.hero({ eyebrow: 'Your energy map', title: title, html: '<p class="rp-lead">' + insight + '</p>', panel: panel }) +
+    '<span data-headline hidden>Fuels ' + nf + ' · Neutral ' + nn + ' · Drains ' + nd + '</span>';
+
+  function col(name, color, ic, list) {
+    return '<article class="rp-card ' + color + '"><h4><span class="rp-ico">' + R.icon(ic) + '</span>' + name + '<span class="rp-count">' + list.length + '</span></h4>' +
+      (list.length ? '<ul class="rp-list">' + list.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '<p class="rp-blank">None rated</p>') + '</article>';
+  }
+  if (total) {
+    html += '<div class="rp-cards">' + col('Fuels me', 'blue', 'bolt', cols['Fuels me']) + col('Neutral', 'sky', 'loop', cols['Neutral']) + col('Drains me', 'orange', 'drain', cols['Drains me']) + '</div>';
+  }
+
+  var drains = (a['top-drains'] ? '<p class="rp-say">' + esc(a['top-drains']) + '</p>' : '<p class="rp-blank">Not filled in yet</p>') +
+    (t ? '<p>Time spent on draining activities: <b>' + t + ' of 5</b></p><div class="rp-scale" aria-hidden="true">' +
+      [1, 2, 3, 4, 5].map(function (n) { return '<i' + (n <= t ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' : '');
+  html += R.section('My takeaways',
+    R.quote('flag', 'One small shift I can make this week', a['small-shift'] || 'Not filled in yet') +
+    R.cards([
+      { icon: 'drain', color: 'orange', label: 'What drains me most', html: drains },
+      { icon: 'bolt', color: 'blue', label: 'What fuels me most', text: a['top-fuels'] },
+      { icon: 'people', color: 'sky', label: 'How my energy balance impacts my leadership and team', text: a.impact },
+      { icon: 'heart', color: 'navy', label: 'My commitment to leading with more energy and intention', text: a.commitment }
+    ], 2) +
+    (a['can-shift'] ? '<p class="rp-note"><b>Can I shift or delegate any draining tasks?</b> ' + esc(a['can-shift']) + '</p>' : ''));
+  if (/delegate|restructure/.test(a['can-shift'] || '')) {
+    html += R.next({ href: 'delegation.html', label: 'Delegation Conversation', why: 'if you’re ready to hand something off.' });
+  }
+
+  html += R.section('Review your results', R.cards([
+    { icon: 'eye', color: 'sky', label: 'Any surprises?', html: '<p>Did something drain or energize you more than you expected?</p>' },
+    { icon: 'chart', color: 'sky', label: 'Where’s the imbalance?', html: '<p>Are you over-investing in draining tasks while neglecting the ones that fuel you and matter most to your goals?</p>' },
+    { icon: 'shift', color: 'sky', label: 'What can you shift?', html: '<p>Do you consider energy when you plan your schedule and set priorities?</p>' },
+    { icon: 'flag', color: 'orange', label: 'What’s one step you can take this week?', html: '<p class="rp-say">Lead with energy, not exhaustion. You’ve got this!</p>' }
+  ], 2));
+  R.draw(html);
 });
 </script>
 </body>

@@ -196,7 +196,7 @@ a.tool:hover { border-color: var(--brand); box-shadow: 0 8px 24px rgba(0, 34, 10
   font: inherit; font-weight: 700; color: var(--ink); border: 1px dashed #c9ccd8; border-radius: 8px; padding: 8px 12px;
   min-width: 0; flex: 1 1 180px; max-width: 280px; background: var(--white);
 }
-.rate-opts .r-fuel input:checked + span { background: #1f8a5b; border-color: #1f8a5b; color: #fff; }
+.rate-opts .r-fuel input:checked + span { background: var(--brand); border-color: var(--brand); color: #fff; }
 .rate-opts .r-neutral input:checked + span { background: #6b7183; border-color: #6b7183; color: #fff; }
 .rate-opts .r-drain input:checked + span { background: var(--cta-hover); border-color: var(--cta-hover); color: #fff; }
 
@@ -377,7 +377,7 @@ a.tool:hover { border-color: var(--brand); box-shadow: 0 8px 24px rgba(0, 34, 10
 }
 
 /* ---------- Print: just the summary ---------- */
-@media (max-width: 420px) { .appbar-install { display: none !important; } .appbar-brand span { font-size: 16px; } }
+@media (max-width: 480px) { .appbar-install { display: none !important; } .appbar-brand span { font-size: 16px; } }
 
 @media print {
   .view-banner, .saved-to, .nav, .appbar, .footer, .ex-head .back, .progress, .step-count, .nav-btns, .done-actions, .saved-note, .tk-cta { display: none !important; }

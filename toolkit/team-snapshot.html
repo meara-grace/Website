@@ -19,6 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="toolkit.css">
+<link rel="stylesheet" href="report.css">
 </head>
 <body data-tool="team-snapshot">
 <!--
@@ -32,6 +33,7 @@
   <div class="appbar-inner">
     <a class="appbar-brand" href="index.html"><img src="icons/mark-192.png" alt="" width="36" height="36"><span>The Candor Toolkit</span></a>
     <div class="appbar-actions">
+      <a class="appbar-home" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v9.5h12V10M10 19.5v-5h4v5"/></svg>Home</a>
       <a class="appbar-results" href="results.html">My results</a>
       <button class="appbar-install" type="button" data-install hidden>Get the app</button>
       <a class="appbar-site" href="../index.html">Candor website</a>
@@ -41,7 +43,7 @@
 
 <header class="ex-head">
   <div class="narrow">
-    <a class="back" href="index.html">← The Candor Toolkit</a>
+    <a class="back" href="index.html">← All tools</a>
     <h1>Team Snapshot</h1>
     <p>How’s your team really doing?</p>
   </div>
@@ -81,7 +83,7 @@
     </section>
 
     <section class="step" data-summary>
-      <div class="ts-result" id="ts-result"></div>
+      <div id="tool-report"></div>
       <div class="done-actions">
         <button class="btn" type="button" data-action="print">Print or save as PDF</button>
         <button class="btn ghost" type="button" data-action="restart">Start over</button>
@@ -90,9 +92,9 @@
         <summary>About all four zones</summary>
         <div id="ts-all"></div>
       </details>
-      <div class="summary" id="summary"></div>
-      <div class="tk-cta">
-        <p>Want to keep going? <a class="text-link" href="index.html">Explore the rest of the Candor Toolkit →</a></p>
+      <div class="tk-cta home-cta">
+        <p>Want to keep going? Explore the rest of the Candor Toolkit.</p>
+        <a class="btn" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v9.5h12V10M10 19.5v-5h4v5"/></svg>Back to home</a>
       </div>
     </section>
 
@@ -131,6 +133,7 @@
 })();
 </script>
 <script src="toolkit.js"></script>
+<script src="report.js"></script>
 <script src="app.js"></script>
 <script>
 (function () {
@@ -198,44 +201,46 @@
   }).join('');
 
   document.addEventListener('toolkit:results', function (e) {
-    var a = e.detail, esc = window.CandorToolkit.esc, score = { perf: 0, wb: 0 }, answered = 0, items = [];
+    var a = e.detail, R = window.CandorReport, esc = R.esc, answered = 0, items = [];
+    var score = { perf: 0, wb: 0 }, rows = { perf: [], wb: [] };
     Array.prototype.forEach.call(document.querySelectorAll('.quiz-q'), function (q) {
-      var f = q.querySelector('[data-field]'), v = a[f.getAttribute('data-field')];
+      var f = q.querySelector('[data-field]'), v = a[f.getAttribute('data-field')], dim = q.getAttribute('data-dim');
+      rows[dim].push({ text: f.getAttribute('data-label'), value: v });
       if (v in POINTS) {
-        score[q.getAttribute('data-dim')] += POINTS[v]; answered++;
+        score[dim] += POINTS[v]; answered++;
         items.push({ text: f.getAttribute('data-label'), pts: POINTS[v] });
       }
     });
-    var box = document.getElementById('ts-result');
     if (answered < 10) {
-      box.innerHTML = '<small>Almost there</small><h2>Rate all 10 statements to see your zone</h2><p>You’ve rated ' + answered + ' of 10. Use Back to finish the rest.</p>';
+      R.draw(R.hero({ cls: 'long', eyebrow: 'Almost there', title: 'Rate all 10 statements to see your zone', html: '<p class="rp-lead">You’ve rated ' + answered + ' of 10. Use Back to finish the rest.</p>' }));
       return;
     }
     var hp = score.perf >= HIGH, hw = score.wb >= HIGH;
     var key = hp ? (hw ? 'thriving' : 'hot') : (hw ? 'comfortable' : 'reset');
     var z = ZONES[key];
-
-    var grid = '<div class="ts-grid" role="img" aria-label="Your team is in the ' + z.name + ' zone: performance ' + score.perf + ' of 15, well-being ' + score.wb + ' of 15.">' +
-      '<span class="ts-axis y">Performance</span><span class="ts-axis x">Well-being</span>' +
-      ORDER.map(function (k) { return '<div class="ts-cell' + (k === key ? ' on' : '') + '">' + ZONES[k].name + '</div>'; }).join('') +
-      '<i class="ts-dot" style="left:' + (score.wb / 15 * 100) + '%;bottom:' + (score.perf / 15 * 100) + '%"></i></div>';
-
+    // Keep the dot inside its own zone and off the edges, even for scores right on the line.
+    function spot(n) { var p = n / 15 * 100; return n >= HIGH ? Math.min(Math.max(p, 58), 92) : Math.max(Math.min(p, 42), 8); }
+    var grid = '<div class="rp-quad" role="img" aria-label="Your team is in the ' + z.name + ' zone: performance ' + score.perf + ' of 15, well-being ' + score.wb + ' of 15.">' +
+      '<span class="ax y">Performance</span><span class="ax x">Well-being</span>' +
+      ORDER.map(function (k, i) { return '<div class="cell' + (i > 1 ? ' low' : '') + (k === key ? ' on' : '') + '">' + ZONES[k].name + '</div>'; }).join('') +
+      '<i class="dot" style="left:' + spot(score.wb) + '%;bottom:' + spot(score.perf) + '%"></i></div>';
     var near = [];
     if (Math.abs(score.perf - 7.5) <= 1) near.push('performance');
     if (Math.abs(score.wb - 7.5) <= 1) near.push('well-being');
-    var nearNote = near.length ? '<p class="mm-low">Your ' + near.join(' and ') + ' score is close to the line, so you may also recognize your team in a neighboring zone.</p>' : '';
-
     var strengths = items.filter(function (i) { return i.pts === 3; });
     var growth = items.filter(function (i) { return i.pts <= 1; }).sort(function (x, y) { return x.pts - y.pts; }).slice(0, 3);
-    var list = function (arr) { return '<ul class="mm-tips">' + arr.map(function (i) { return '<li>' + esc(i.text) + '</li>'; }).join('') + '</ul>'; };
-    var mine = (strengths.length ? '<h4>Your team’s strengths</h4>' + list(strengths) : '') +
-      (growth.length ? '<h4>Where to start</h4><p>These statements scored lowest. They’re the best place to begin the conversation:</p>' + list(growth) : '');
+    function list(arr, cls) { return '<ul class="rp-list ' + (cls || '') + '">' + arr.map(function (i) { return '<li>' + esc(i.text) + '</li>'; }).join('') + '</ul>'; }
 
-    box.innerHTML = '<div class="ts-top"><div><small>Your team’s zone</small><h2>' + z.name + '</h2>' +
-      '<span data-headline hidden>' + z.name + ' · ' + score.perf + '/15 performance, ' + score.wb + '/15 well-being</span>' +
-      '<p class="ts-sub">' + z.perf + ' · ' + z.wb + '</p>' +
-      '<div class="ts-scores"><span><b>' + score.perf + '</b>/15 performance</span><span><b>' + score.wb + '</b>/15 well-being</span></div></div>' +
-      grid + '</div>' + nearNote + '<section class="mm-style">' + body(z) + mine + '</section>';
+    var html = R.hero({ eyebrow: 'Your team’s zone', title: z.name, sub: z.perf + ' · ' + z.wb, html: '<p class="rp-lead">' + z.about + '</p>', panel: grid }) +
+      '<span data-headline hidden>' + z.name + ' · ' + score.perf + '/15 performance, ' + score.wb + '/15 well-being</span>';
+    html += '<section class="rp-section"><div class="rp-two">' + R.bar('Performance', score.perf, 15, 'blue') + R.bar('Well-being', score.wb, 15, 'orange') + '</div>' +
+      (near.length ? '<p class="rp-note">Your ' + near.join(' and ') + (near.length > 1 ? ' scores are' : ' score is') + ' close to the line, so you may also recognize your team in a neighboring zone.</p>' : '') + '</section>';
+    html += R.section('Key takeaways', R.cards([{ icon: 'target', color: 'navy', label: 'Where to focus', html: '<p>' + z.focus + '</p>' }].concat(
+      strengths.length ? [{ icon: 'trophy', color: 'blue', label: 'Your team’s strengths', html: list(strengths, 'check') }] : [],
+      growth.length ? [{ icon: 'flag', color: 'orange', label: 'Where to start', html: '<p>These statements scored lowest. They’re the best place to begin the conversation:</p>' + list(growth) }] : [])));
+    html += R.section('Try this', R.steps(z.tips)) + R.next(z.next);
+    html += R.section('Your answers', '<div class="rp-answers-grid">' + R.answers('Performance', rows.perf, 'blue', score.perf + ' / 15') + R.answers('Well-being', rows.wb, 'orange', score.wb + ' / 15') + '</div>');
+    R.draw(html);
   });
 })();
 </script>

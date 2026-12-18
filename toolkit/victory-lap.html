@@ -19,6 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="toolkit.css">
+<link rel="stylesheet" href="report.css">
 </head>
 <body data-tool="victory-lap">
 
@@ -26,6 +27,7 @@
   <div class="appbar-inner">
     <a class="appbar-brand" href="index.html"><img src="icons/mark-192.png" alt="" width="36" height="36"><span>The Candor Toolkit</span></a>
     <div class="appbar-actions">
+      <a class="appbar-home" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v9.5h12V10M10 19.5v-5h4v5"/></svg>Home</a>
       <a class="appbar-results" href="results.html">My results</a>
       <button class="appbar-install" type="button" data-install hidden>Get the app</button>
       <a class="appbar-site" href="../index.html">Candor website</a>
@@ -35,7 +37,7 @@
 
 <header class="ex-head">
   <div class="narrow">
-    <a class="back" href="index.html">← The Candor Toolkit</a>
+    <a class="back" href="index.html">← All tools</a>
     <h1>Victory Lap</h1>
     <p>Celebrate progress and reinforce the behaviors that create success.</p>
   </div>
@@ -125,8 +127,9 @@
     </section>
 
     <section class="step" data-summary>
-      <div class="vl-head" id="vl-head"></div>
-      <div class="track" id="track">
+      <div id="tool-report"></div>
+      <template id="track-tpl">
+      <div class="track">
         <img src="../images/toolkit/victory-lap.jpg" alt="Your Victory Lap racetrack" width="1400" height="1082">
         <span class="chip" data-spot="self" style="left:50%;top:10%"></span>
         <span class="chip" data-spot="team" style="left:13%;top:31%"></span>
@@ -135,13 +138,14 @@
         <span class="chip" data-spot="internal" style="left:22%;top:88%"></span>
         <span class="chip" data-spot="external" style="left:76%;top:88%"></span>
       </div>
+      </template>
       <div class="done-actions">
         <button class="btn" type="button" data-action="print">Print or save as PDF</button>
         <button class="btn ghost" type="button" data-action="restart">Start over</button>
       </div>
-      <div class="summary" id="summary"></div>
-      <div class="tk-cta">
-        <p>Want to keep going? <a class="text-link" href="index.html">Explore the rest of the Candor Toolkit →</a></p>
+      <div class="tk-cta home-cta">
+        <p>Want to keep going? Explore the rest of the Candor Toolkit.</p>
+        <a class="btn" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v9.5h12V10M10 19.5v-5h4v5"/></svg>Back to home</a>
       </div>
     </section>
 
@@ -168,32 +172,56 @@
 </dialog>
 
 <script src="toolkit.js"></script>
+<script src="report.js"></script>
 <script src="app.js"></script>
 <script>
 document.addEventListener('toolkit:results', function (e) {
-  var a = e.detail;
-  var esc = window.CandorToolkit.esc;
-  var groups = ['self-why', 'team-name', 'manager-name', 'internal-name', 'external-name'].filter(function (k) { return a[k]; }).length;
-  var wins = (a.victories || '').split('\n').filter(function (l) { return l.trim(); }).length;
-  var head = '<small>Your Victory Lap</small>';
-  if (!groups && !wins) {
-    head += '<h2>Your lap is waiting</h2><p>Add the people you appreciate and the wins you share, then come back here to see your lap.</p>';
-  } else {
-    head += '<span data-headline hidden>' + groups + ' of 5 groups recognized · ' + wins + ' shared ' + (wins === 1 ? 'victory' : 'victories') + '</span>';
-    head += '<h2>' + (groups === 5 ? 'Lap complete!' : 'Your lap so far') + '</h2><div class="vl-counts"><span><b>' + groups + '</b> of 5 groups recognized</span><span><b>' + wins + '</b> shared ' + (wins === 1 ? 'victory' : 'victories') + '</span></div>' +
-      (a.celebrating ? '<p class="vl-today">Today you’re celebrating: ' + esc(a.celebrating) + '</p>' : '') +
-      (a['continue'] ? '<p>Keep the laps going: ' + esc(a['continue']) + '</p>' : '<p>Make it a habit: a quick victory lap at your next team meeting keeps the momentum going.</p>');
+  var a = e.detail, R = window.CandorReport, esc = R.esc;
+  var GROUPS = [
+    { name: 'Yourself', who: 'self-why', why: 'self-why', icon: 'person', color: 'orange' },
+    { name: 'Your Team', who: 'team-name', why: 'team-why', icon: 'people', color: 'blue' },
+    { name: 'Your Manager', who: 'manager-name', why: 'manager-why', icon: 'star', color: 'navy' },
+    { name: 'Internal Stakeholders', who: 'internal-name', why: 'internal-why', icon: 'chat', color: 'sky' },
+    { name: 'External Stakeholders', who: 'external-name', why: 'external-why', icon: 'target', color: 'sky' }
+  ];
+  var groups = GROUPS.filter(function (g) { return a[g.who]; }).length;
+  var seen = GROUPS.filter(function (g) { return a[g.who] || a[g.why]; });
+  var wins = (a.victories || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+  var victoryWord = wins.length === 1 ? 'victory' : 'victories';
+  if (!seen.length && !wins.length) {
+    R.draw(R.hero({ eyebrow: 'Your Victory Lap', title: 'Your lap is waiting', html: '<p class="rp-lead">Add the people you appreciate and the wins you share, then come back here to see your lap.</p>' }));
+    return;
   }
-  document.getElementById('vl-head').innerHTML = head;
+  var html = R.hero({
+    eyebrow: 'Your Victory Lap', title: groups === 5 ? 'Lap complete!' : 'Your lap so far',
+    html: a.celebrating ? '<p class="rp-lead">Today you’re celebrating: <b>' + esc(a.celebrating) + '</b></p>' : '',
+    panel: '<div class="rp-stats"><div><b>' + groups + '/5</b>groups recognized</div><div><b>' + wins.length + '</b>shared ' + victoryWord + '</div></div>'
+  }) + '<span data-headline hidden>' + groups + ' of 5 groups recognized · ' + wins.length + ' shared ' + victoryWord + '</span>' +
+    document.getElementById('track-tpl').innerHTML;
+
+  if (seen.length) {
+    html += R.section('Who I appreciate, and why', R.cards(seen.map(function (g) {
+      return { icon: g.icon, color: g.color, label: g.name, html:
+        (g.who !== g.why && a[g.who] ? '<p class="rp-who">' + esc(a[g.who]) + '</p>' : '') +
+        (a[g.why] ? '<p class="rp-say">' + esc(a[g.why]) + '</p>' : '<p class="rp-blank">Not filled in yet</p>') };
+    }), { 1: 1, 2: 2, 4: 2, 5: 5 }[seen.length] || 3));
+  }
+  if (wins.length) {
+    html += R.section('Our shared victories', '<ul class="rp-wins">' + wins.map(function (w) {
+      return '<li><span class="rp-ico">' + R.icon('trophy') + '</span><span>' + esc(w) + '</span></li>';
+    }).join('') + '</ul>');
+  }
+  html += R.section('Keep the laps going',
+    R.quote('loop', 'An easy way to continue victory laps with my team', a['continue'] || 'Make it a habit: a quick victory lap at your next team meeting keeps the momentum going.') +
+    (a['appreciate-now'] ? R.cards([{ icon: 'heart', color: 'orange', label: 'What is important to appreciate now', text: a['appreciate-now'] }]) : ''));
+  R.draw(html);
+
   var vals = {
     self: a['self-why'] ? 'You ✓' : '',
     team: a['team-name'], manager: a['manager-name'], internal: a['internal-name'], external: a['external-name'],
-    victories: (function () {
-      var n = (a.victories || '').split('\n').filter(function (l) { return l.trim(); }).length;
-      return n ? '🏆 ' + n + ' shared ' + (n === 1 ? 'victory' : 'victories') : '';
-    })()
+    victories: wins.length ? '🏆 ' + wins.length + ' shared ' + victoryWord : ''
   };
-  Array.prototype.forEach.call(document.querySelectorAll('#track .chip'), function (c) {
+  Array.prototype.forEach.call(document.querySelectorAll('#tool-report .track .chip'), function (c) {
     var v = vals[c.getAttribute('data-spot')] || '';
     c.textContent = v; c.hidden = !v;
   });

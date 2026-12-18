@@ -19,6 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="toolkit.css">
+<link rel="stylesheet" href="report.css">
 </head>
 <body data-tool="one-word">
 
@@ -26,6 +27,7 @@
   <div class="appbar-inner">
     <a class="appbar-brand" href="index.html"><img src="icons/mark-192.png" alt="" width="36" height="36"><span>The Candor Toolkit</span></a>
     <div class="appbar-actions">
+      <a class="appbar-home" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v9.5h12V10M10 19.5v-5h4v5"/></svg>Home</a>
       <a class="appbar-results" href="results.html">My results</a>
       <button class="appbar-install" type="button" data-install hidden>Get the app</button>
       <a class="appbar-site" href="../index.html">Candor website</a>
@@ -35,7 +37,7 @@
 
 <header class="ex-head">
   <div class="narrow">
-    <a class="back" href="index.html">← The Candor Toolkit</a>
+    <a class="back" href="index.html">← All tools</a>
     <h1>One Word Worksheet</h1>
     <p>Create clarity and intention with one guiding word.</p>
   </div>
@@ -139,17 +141,14 @@
     </section>
 
     <section class="step" data-summary>
-      <div class="word-card">
-        <small>My One Word</small>
-        <strong data-bind="word" data-empty="Not chosen yet" data-headline></strong>
-      </div>
+      <div id="tool-report"></div>
       <div class="done-actions">
         <button class="btn" type="button" data-action="print">Print or save as PDF</button>
         <button class="btn ghost" type="button" data-action="restart">Start over</button>
       </div>
-      <div class="summary" id="summary"></div>
-      <div class="tk-cta">
-        <p>Want to keep going? <a class="text-link" href="index.html">Explore the rest of the Candor Toolkit →</a></p>
+      <div class="tk-cta home-cta">
+        <p>Want to keep going? Explore the rest of the Candor Toolkit.</p>
+        <a class="btn" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v9.5h12V10M10 19.5v-5h4v5"/></svg>Back to home</a>
       </div>
     </section>
 
@@ -166,6 +165,7 @@
 </footer>
 
 <script src="toolkit.js"></script>
+<script src="report.js"></script>
 <dialog id="install-help" class="install-help" aria-labelledby="ih-title">
   <div class="ih-card">
     <img src="icons/mark-192.png" alt="" width="64" height="64">
@@ -177,5 +177,37 @@
 </dialog>
 
 <script src="app.js"></script>
+<script>
+document.addEventListener('toolkit:results', function (e) {
+  var a = e.detail, R = window.CandorReport, esc = R.esc;
+  var html = R.hero({
+    cls: 'word' + ((a.word || '').length > 14 ? ' xlong' : (a.word || '').length > 9 ? ' mid' : ''), eyebrow: 'My One Word', title: a.word || 'Not chosen yet',
+    html: a.who ? '<p class="rp-lead">Who I want to be at the end of the year: ' + esc(a.who) + '</p>' : ''
+  }) + '<span data-headline hidden>' + esc(a.word || 'Not chosen yet') + '</span>';
+
+  html += R.section('How I’ll live my word', R.cards([
+    { icon: 'pin', color: 'blue', label: 'Where I’ll post it', text: a.post },
+    { icon: 'party', color: 'orange', label: 'How I’ll celebrate and strengthen it', text: a.celebrate },
+    { icon: 'loop', color: 'navy', label: 'How I’ll integrate it into daily life and milestones', text: a.integrate }
+  ]));
+
+  var more = [
+    { icon: 'shift', color: 'sky', label: 'What changes for me', text: a.changes },
+    { icon: 'person', color: 'sky', label: 'Characteristics that stand out', text: a.traits }
+  ].filter(function (c) { return c.text; });
+  if (a.easier || more.length) {
+    html += R.section('What my word makes possible',
+      (a.easier ? R.quote('star', 'What becomes easier', a.easier) : '') + (more.length ? R.cards(more) : ''));
+  }
+
+  var nominees = [1, 2, 3].filter(function (n) { return a['w' + n]; }).map(function (n) {
+    var mine = a.word && a['w' + n].toLowerCase() === a.word.toLowerCase();
+    return { icon: mine ? 'star' : 'bulb', color: mine ? 'orange' : 'blue', label: mine ? 'My choice' : 'Nominee ' + n,
+      html: '<p class="rp-say"><b>' + esc(a['w' + n]) + '</b></p>' + (a['p' + n] ? '<p>Perfect because: ' + esc(a['p' + n]) + '</p>' : '') };
+  });
+  if (nominees.length) html += R.section('The words I considered', R.cards(nominees, 3));
+  R.draw(html);
+});
+</script>
 </body>
 </html>

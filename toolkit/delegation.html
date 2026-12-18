@@ -19,6 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="toolkit.css">
+<link rel="stylesheet" href="report.css">
 </head>
 <body data-tool="delegation">
 
@@ -26,6 +27,7 @@
   <div class="appbar-inner">
     <a class="appbar-brand" href="index.html"><img src="icons/mark-192.png" alt="" width="36" height="36"><span>The Candor Toolkit</span></a>
     <div class="appbar-actions">
+      <a class="appbar-home" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v9.5h12V10M10 19.5v-5h4v5"/></svg>Home</a>
       <a class="appbar-results" href="results.html">My results</a>
       <button class="appbar-install" type="button" data-install hidden>Get the app</button>
       <a class="appbar-site" href="../index.html">Candor website</a>
@@ -35,7 +37,7 @@
 
 <header class="ex-head">
   <div class="narrow">
-    <a class="back" href="index.html">← The Candor Toolkit</a>
+    <a class="back" href="index.html">← All tools</a>
     <h1>Delegation Conversation</h1>
     <p>Create greater ownership through clear expectations and accountability.</p>
   </div>
@@ -116,14 +118,14 @@
     </section>
 
     <section class="step" data-summary>
-      <div class="agreement" id="agreement"></div>
+      <div id="tool-report"></div>
       <div class="done-actions">
         <button class="btn" type="button" data-action="print">Print or save as PDF</button>
         <button class="btn ghost" type="button" data-action="restart">Start over</button>
       </div>
-      <div class="summary" id="summary"></div>
-      <div class="tk-cta">
-        <p>Want to keep going? <a class="text-link" href="index.html">Explore the rest of the Candor Toolkit →</a></p>
+      <div class="tk-cta home-cta">
+        <p>Want to keep going? Explore the rest of the Candor Toolkit.</p>
+        <a class="btn" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v9.5h12V10M10 19.5v-5h4v5"/></svg>Back to home</a>
       </div>
     </section>
 
@@ -150,21 +152,35 @@
 </dialog>
 
 <script src="toolkit.js"></script>
+<script src="report.js"></script>
 <script src="app.js"></script>
 <script>
 document.addEventListener('toolkit:results', function (e) {
-  var a = e.detail, esc = window.CandorToolkit.esc;
-  function v(k, fb) { return a[k] ? '<mark>' + esc(a[k]) + '</mark>' : '<span class="blank">' + fb + '</span>'; }
-  var m = a.manager ? esc(a.manager) : 'The manager', r = a.report ? esc(a.report) : 'the direct report';
-  document.getElementById('agreement').innerHTML =
-    '<span data-headline hidden>' + esc(a.task || a.authority || 'Delegation agreement') + (a.report ? ' · with ' + esc(a.report) : '') + '</span>' +
-    '<small>Delegation agreement</small>' +
-    (a.task ? '<h3>' + esc(a.task) + '</h3>' : '') +
-    '<p><strong>Authority.</strong> ' + m + ' gives ' + r + ' authority for ' + v('authority', '(not yet named)') + '.</p>' +
-    '<p><strong>Responsibility.</strong> ' + (a.report ? esc(a.report) : 'The direct report') + ' takes responsibility for ' + v('responsibility', '(not yet named)') +
-      ', will need ' + v('resources', '(resources to agree)') + ', and will make it happen by ' + v('timeline', '(date to agree)') + '.</p>' +
-    '<p><strong>Accountability.</strong> Progress will be tracked by ' + v('tracking', '(to agree together)') + '.</p>' +
-    (a['who-what-when'] ? '<p><strong>Next steps.</strong></p><p class="pre">' + esc(a['who-what-when']) + '</p>' : '');
+  var a = e.detail, R = window.CandorReport, esc = R.esc;
+  var m = a.manager || 'The manager', r = a.report || 'The direct report';
+  function stage(n, name, color, list) {
+    return '<article class="rp-card ' + color + '"><h4><span class="rp-num">' + n + '</span>' + name + '</h4><dl class="rp-pairs">' + list.map(function (p) {
+      return '<div><dt>' + esc(p[0]) + '</dt>' + (a[p[1]] ? '<dd>' + esc(a[p[1]]) + '</dd>' : '<dd class="rp-blank">' + p[2] + '</dd>') + '</div>';
+    }).join('') + '</dl></article>';
+  }
+  var task = a.task || 'Our agreement';
+  var html = R.hero({
+    cls: task.length > 60 ? 'long' : '', eyebrow: 'Delegation agreement', title: task,
+    html: '<div class="rp-deal"><span><small>Manager</small>' + esc(a.manager || 'Not named yet') + '</span>' + R.icon('arrow') +
+      '<span><small>Direct report</small>' + esc(a.report || 'Not named yet') + '</span></div>'
+  }) + '<span data-headline hidden>' + esc(a.task || a.authority || 'Delegation agreement') + (a.report ? ' · with ' + esc(a.report) : '') + '</span>';
+
+  html += R.section('What we agreed', '<div class="rp-cards">' +
+    stage(1, 'Authority', 'blue', [[m + ' gives ' + (a.report || 'the direct report') + ' authority for', 'authority', 'Not yet named']]) +
+    stage(2, 'Responsibility', 'orange', [
+      [r + ' takes responsibility for', 'responsibility', 'Not yet named'],
+      ['Will need (resources)', 'resources', 'Resources to agree'],
+      ['Will make it happen by (timeline)', 'timeline', 'Date to agree']
+    ]) +
+    stage(3, 'Accountability', 'navy', [['Progress and completion will be tracked by', 'tracking', 'To agree together']]) + '</div>');
+
+  html += R.section('Next steps', R.quote('cal', 'Who will do what by when', a['who-what-when'] || 'To agree together'));
+  R.draw(html);
 });
 </script>
 </body>
