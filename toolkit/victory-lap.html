@@ -104,9 +104,12 @@
     <section class="step" data-title="Shared Victories">
       <h2>In the center: your shared victories</h2>
       <div class="prompt">
-        <label for="victories">What are your shared victories?</label>
-        <span class="hint">One per line. Bonus points for quantifying impact!</span>
-        <textarea id="victories" data-field="victories" data-label="Our shared victories"></textarea>
+        <label id="victories-label" for="victory-1">What are your shared victories?</label>
+        <span class="hint">One victory in each box. Bonus points for quantifying impact!</span>
+        <div id="victory-list" class="victory-list" role="group" aria-labelledby="victories-label"></div>
+        <button class="victory-add" type="button" id="victory-add">+ Add another victory</button>
+        <!-- Holds every victory, one per line; the boxes above fill it in. -->
+        <textarea id="victories" data-field="victories" data-label="Our shared victories" hidden></textarea>
       </div>
     </section>
 
@@ -134,7 +137,7 @@
         <span class="chip" data-spot="self" style="left:50%;top:10%"></span>
         <span class="chip" data-spot="team" style="left:13%;top:31%"></span>
         <span class="chip" data-spot="manager" style="left:87%;top:34%"></span>
-        <span class="chip center" data-spot="victories" style="left:50%;top:49%"></span>
+        <ol class="track-wins" hidden></ol>
         <span class="chip" data-spot="internal" style="left:22%;top:88%"></span>
         <span class="chip" data-spot="external" style="left:76%;top:88%"></span>
       </div>
@@ -218,14 +221,71 @@ document.addEventListener('toolkit:results', function (e) {
 
   var vals = {
     self: a['self-why'] ? 'You ✓' : '',
-    team: a['team-name'], manager: a['manager-name'], internal: a['internal-name'], external: a['external-name'],
-    victories: wins.length ? '🏆 ' + wins.length + ' shared ' + victoryWord : ''
+    team: a['team-name'], manager: a['manager-name'], internal: a['internal-name'], external: a['external-name']
   };
   Array.prototype.forEach.call(document.querySelectorAll('#tool-report .track .chip'), function (c) {
     var v = vals[c.getAttribute('data-spot')] || '';
     c.textContent = v; c.hidden = !v;
   });
+  // The center of the track: the first three victories, by name
+  var center = document.querySelector('#tool-report .track-wins');
+  center.hidden = !wins.length;
+  center.classList.toggle('single', wins.length === 1);
+  center.innerHTML = wins.slice(0, 3).map(function (w, i) {
+    return '<li><b>' + (wins.length > 1 ? i + 1 : '🏆') + '</b><span>' + esc(w) + '</span></li>';
+  }).join('') + (wins.length > 3 ? '<li class="more">+ ' + (wins.length - 3) + ' more below</li>' : '');
 });
+
+// One box per victory. The hidden "victories" field keeps them one per line,
+// the same format as results saved before the boxes existed.
+(function () {
+  var store = document.getElementById('victories');
+  var list = document.getElementById('victory-list');
+  function boxes() { return Array.prototype.slice.call(list.querySelectorAll('textarea')); }
+  function sync() {
+    store.value = boxes().map(function (b) { return b.value.trim(); }).filter(Boolean).join('\n');
+    store.dispatchEvent(new Event('input'));
+  }
+  function add(value) {
+    var n = boxes().length + 1;
+    var row = document.createElement('div');
+    row.className = 'victory-row';
+    row.innerHTML = '<span aria-hidden="true">' + n + '</span><textarea rows="2" id="victory-' + n + '" aria-label="Victory ' + n + '" placeholder="Victory ' + n + '"></textarea>';
+    var box = row.querySelector('textarea');
+    box.value = value || '';
+    list.appendChild(row);
+    return box;
+  }
+  function draw(values) {
+    list.innerHTML = '';
+    for (var i = 0; i < Math.max(3, values.length); i++) add(values[i]);
+  }
+  function load() { draw(store.value.split('\n').map(function (l) { return l.trim(); }).filter(Boolean)); }
+  list.addEventListener('input', function (e) {
+    if (/\n/.test(e.target.value)) { // a pasted list: give each line its own box
+      var at = boxes().indexOf(e.target), values = [], last = at;
+      boxes().forEach(function (b, i) {
+        var lines = i === at ? b.value.split('\n').map(function (l) { return l.trim(); }).filter(Boolean) : [b.value];
+        values = values.concat(lines);
+        if (i === at) last = values.length - 1;
+      });
+      while (values.length > 3 && !values[values.length - 1]) values.pop();
+      draw(values);
+      if (boxes()[last]) boxes()[last].focus();
+    }
+    sync();
+  });
+  list.addEventListener('keydown', function (e) { // Enter goes to the next victory
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    var all = boxes(), at = all.indexOf(e.target);
+    if (all[at + 1]) all[at + 1].focus();
+    else if (e.target.value.trim()) add().focus();
+  });
+  document.getElementById('victory-add').addEventListener('click', function () { add().focus(); });
+  document.querySelector('[data-action="restart"]').addEventListener('click', load);
+  load();
+})();
 </script>
 </body>
 </html>

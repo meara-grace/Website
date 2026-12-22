@@ -174,7 +174,6 @@
 .rp-stats div + div { background: #fff2e8; }
 .rp-stats b { display: block; font: 500 42px/1.1 "Lora", Georgia, serif; color: #26319c; }
 .rp-stats div + div b { color: var(--o-deep); }
-#tool-report .track .chip.center { max-width: 48%; }
 #tool-report .track .chip[data-spot=team], #tool-report .track .chip[data-spot=manager] { max-width: 25%; }
 #tool-report .track { margin: 0; border: 0; border-radius: 16px; }
 .rp-wins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

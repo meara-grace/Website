@@ -83,16 +83,10 @@ a.tool:hover { border-color: var(--brand); box-shadow: 0 8px 24px rgba(0, 34, 10
 .ex-figure { margin: 0 0 24px; }
 .ex-figure img { width: 100%; border-radius: 12px; display: block; }
 
-.tk-questions { display: grid; gap: 14px; max-width: 640px; margin: 0 auto; padding: 0; list-style: none; counter-reset: q; }
-.tk-questions li {
-  counter-increment: q; background: var(--white); border: 1px solid var(--line); border-radius: 12px;
-  padding: 18px 22px 18px 64px; position: relative; font-family: "Lora", Georgia, serif; font-size: 21px;
-}
-.tk-questions li::before {
-  content: counter(q); position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
-  width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: var(--white);
-  font: 700 15px/30px "Lato", sans-serif; text-align: center;
-}
+.tk-questions { display: grid; gap: 14px; max-width: 640px; margin: 0 auto; padding: 0; list-style: none; text-align: center; }
+/* Plain text on purpose: boxes or lines here look like something to type in. */
+.tk-questions li { font-family: "Lora", Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.4; color: var(--navy); text-wrap: balance; }
+.tk-questions li + li::before { content: ""; display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); margin: 0 auto 14px; }
 
 /* ---------- Exercise pages ---------- */
 .ex-head { background: var(--soft); border-bottom: 1px solid var(--line); padding: 28px 0 32px; }
@@ -252,14 +246,32 @@ a.tool:hover { border-color: var(--brand); box-shadow: 0 8px 24px rgba(0, 34, 10
 /* ---------- Victory Lap ---------- */
 .prompt.aud input { margin-bottom: 10px; }
 .prompt.aud textarea { min-height: 96px; }
-.track { position: relative; margin: 0 0 28px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+.victory-list { display: grid; gap: 12px; }
+.victory-row { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; }
+.victory-row > span { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; font: 700 16px/34px "Lato", sans-serif; text-align: center; }
+.prompt .victory-row textarea { min-height: 0; margin: 0; }
+.victory-add { font: inherit; font-weight: 700; color: var(--brand); background: none; border: 1px dashed currentColor; border-radius: 999px; padding: 10px 20px; margin: 14px 0 0 46px; cursor: pointer; }
+.victory-add:hover { background: var(--soft); }
+.track { container-type: inline-size; position: relative; margin: 0 0 28px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
 .track img { display: block; width: 100%; height: auto; }
 .track .chip {
   position: absolute; transform: translate(-50%, -50%); background: var(--orange); color: #fff; font-weight: 700;
   font-size: clamp(11px, 1.7vw, 15px); padding: 5px 12px; border-radius: 999px; box-shadow: 0 3px 10px rgba(0,0,0,.25);
   max-width: 34%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.track .chip.center { background: var(--navy); }
+/* Victories sit between "Shared Victories" and the podium; on a small track they cover the podium. */
+.track-wins {
+  position: absolute; left: 50%; top: 42.8%; transform: translateX(-50%); width: max-content; max-width: 40%; margin: 0;
+  list-style: none; background: var(--navy); color: #fff; border-radius: 10px; padding: 6px 14px;
+  font-size: 14px; font-size: clamp(11px, 1.65cqw, 15px); font-weight: 700; line-height: 1.32; box-shadow: 0 3px 10px rgba(0,0,0,.25);
+}
+.track-wins[hidden] { display: none; }
+.track-wins li { display: flex; gap: 8px; margin: 0; }
+.track-wins b { color: #ffb27a; flex: none; }
+.track-wins span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track-wins.single span { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.track-wins .more { color: #ffb27a; justify-content: center; }
+@container (max-width: 640px) { .track-wins { max-width: 47%; padding: 5px 9px; min-height: 19.5cqw; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; } .track-wins li { gap: 5px; } }
 .track .chip[hidden] { display: none; }
 
 /* ---------- Micromanagement quiz ---------- */
@@ -358,7 +370,7 @@ a.tool:hover { border-color: var(--brand); box-shadow: 0 8px 24px rgba(0, 34, 10
   .tk-hero p { font-size: 18px; }
   .trio { grid-template-columns: 1fr; }
   .nav-btns .btn { padding: 14px 22px; }
-  .tk-questions li { font-size: 19px; }
+  .tk-questions li { font-size: 21px; }
   .stages, .pair, .em-cols { grid-template-columns: 1fr; }
   .rate-row { padding: 14px; }
   .rate-opts { width: 100%; flex-wrap: nowrap; }
@@ -384,7 +396,7 @@ a.tool:hover { border-color: var(--brand); box-shadow: 0 8px 24px rgba(0, 34, 10
   .ex-head { background: none; border: 0; padding: 0 0 8px; }
   .section { padding: 0; }
   body { font-size: 12pt; }
-  .mm-result, .mm-bar i, .ts-cell.on, .ts-dot, .word-card, .energy-map, .agreement, .track, .track .chip, .stage-tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mm-result, .mm-bar i, .ts-cell.on, .ts-dot, .word-card, .energy-map, .agreement, .track, .track .chip, .track-wins, .stage-tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .energy-map, .agreement, .track, .review, .ts-top { break-inside: avoid; }
   .mm-all { display: none; }
   .summary dt { break-after: avoid; }
